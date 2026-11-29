@@ -13,9 +13,11 @@ public class GameRecordPanel extends javax.swing.JPanel {
     /**
      * Creates new form GameRecordPanel
      */
-    public GameRecordPanel(String name, String publisher, String date, float average) {
+    public GameRecordPanel(String name, String publisher, String date, float average, java.awt.event.ActionListener listener) {
         initComponents();
         GameTitle.setText(name);
+        Open.setActionCommand(name);
+        Open.addActionListener(listener);
         GamePublisher.setText(publisher);
         GameDate.setText(date);
         Average.setText("Average: " + average);
