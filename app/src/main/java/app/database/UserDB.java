@@ -13,7 +13,7 @@ public class UserDB {
     private static final String URL = "jdbc:sqlite:gamereview.db";
 
     // turned to a function so it can be called and not a saved connection bc we only need the connection for operations
-    private Connection connect() throws SQLException {
+    private Connection connect() {
         Connection connection = null;
 
         try {
@@ -49,6 +49,9 @@ public class UserDB {
             """;
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return false;
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             query.setString(1, username.trim());
@@ -76,6 +79,9 @@ public class UserDB {
             """;
 
             try (Connection connection = connect()) {
+                if (connection == null) {
+                    return null;
+                }
                 PreparedStatement query = connection.prepareStatement(format);
 
                 query.setInt(1, userId);
@@ -104,15 +110,18 @@ public class UserDB {
             """;
 
         try (Connection connection = connect()) {
-                PreparedStatement query = connection.prepareStatement(format);
+            if (connection == null) {
+                return null;
+            }
+            PreparedStatement query = connection.prepareStatement(format);
 
-                query.setString(1, username);
+            query.setString(1, username);
 
-                try (ResultSet res = query.executeQuery()) {
-                    if (res.next()) {
-                        return mapUser(res);
-                    }
+            try (ResultSet res = query.executeQuery()) {
+                if (res.next()) {
+                    return mapUser(res);
                 }
+            }
         }
         catch (SQLException e)
         {
@@ -139,6 +148,9 @@ public class UserDB {
         ArrayList<User> users = new ArrayList<>();
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return new ArrayList<>();
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             // get the search value after trimming and checking if null
@@ -178,6 +190,9 @@ public class UserDB {
             """;
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return null;
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             query.setString(1, username.trim());
@@ -220,6 +235,9 @@ public class UserDB {
         }
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return false;
+            }
             String format = """
                 SELECT password_hash
                 FROM users
@@ -281,6 +299,9 @@ public class UserDB {
             """;
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return false;
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             query.setInt(1, userId);

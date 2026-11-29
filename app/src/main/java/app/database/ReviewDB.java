@@ -42,7 +42,7 @@ public class ReviewDB {
     }
 
     // turned to a function so it can be called and not a saved connection bc we only need the connection for operations
-    private Connection connect() throws SQLException {
+    private Connection connect() {
         Connection connection = null;
 
         try {
@@ -75,6 +75,9 @@ public class ReviewDB {
             """;
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return false;
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             query.setInt(1, userId);
@@ -123,6 +126,9 @@ public class ReviewDB {
             """;
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return false;
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             query.setInt(1, review.getUserId());
@@ -160,6 +166,9 @@ public class ReviewDB {
             """;
         
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return null;
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             query.setInt(1, reviewId);
@@ -192,6 +201,9 @@ public class ReviewDB {
         ArrayList<Review> reviews = new ArrayList<>();
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return new ArrayList<>();
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             query.setInt(1, gameId);
@@ -224,6 +236,9 @@ public class ReviewDB {
         ArrayList<Review> reviews = new ArrayList<>();
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return new ArrayList<>();
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             query.setInt(1, userId);
@@ -274,6 +289,9 @@ public class ReviewDB {
             """;
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return null;
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             query.setInt(1, reviewId);
@@ -355,6 +373,9 @@ public class ReviewDB {
         ArrayList<ReviewDetails> reviews = new ArrayList<>();
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return new ArrayList<>();
+            }
             PreparedStatement query = connection.prepareStatement(format.toString());
 
             for (int i = 0; i < parameters.size(); i++) {
@@ -379,8 +400,6 @@ public class ReviewDB {
 
     // mapReview
     private Review mapReview(ResultSet res) {
-
-
         try
         {
             LocalDateTime datePosted = LocalDateTime.parse(

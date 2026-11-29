@@ -11,7 +11,7 @@ public class GameDB {
     private static final String URL = "jdbc:sqlite:gamereview.db";
 
     // turned to a function so it can be called and not a saved connection bc we only need the connection for operations
-    private Connection connect() throws SQLException {
+    private Connection connect() {
         Connection connection = null;
 
         try {
@@ -54,6 +54,9 @@ public class GameDB {
                     """;
         // connection is only local
         try (Connection connection = connect();) {
+            if (connection == null) {
+                return false;
+            }
             //PreparedStatement used to avoid SQL injection attacks
             PreparedStatement query = connection.prepareStatement(format);
 
@@ -99,6 +102,9 @@ public class GameDB {
         String format = "SELECT * FROM games WHERE game_id = ?";
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return null;
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             query.setInt(1, gameId); // set the ? to gameId param
@@ -142,6 +148,9 @@ public class GameDB {
             """;
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return false;
+            }
             PreparedStatement query = connection.prepareStatement(format);
 
             query.setString(1, game.getGameTitle());
@@ -174,6 +183,9 @@ public class GameDB {
             """;
         
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return false;
+            }
             PreparedStatement query = connection.prepareStatement(format);
             query.setInt(1, gameId);
 
@@ -225,6 +237,9 @@ public class GameDB {
         ArrayList<Game> games = new ArrayList<>();
         // add the games based on parameters gathered
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return new ArrayList<>();
+            }
             PreparedStatement query = connection.prepareStatement(format.toString());
 
             // for each parameter set value for query
