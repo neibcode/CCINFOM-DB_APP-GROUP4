@@ -447,4 +447,134 @@ public class ReviewDB {
 
         return null;
     }
+
+    // additional queries for features inside front-end
+    public double getAverageRating(int gameId) {
+        String format = """
+            SELECT COALESCE(AVG(rating), 0) AS average_rating
+            FROM reviews
+            WHERE game_id = ?
+            """;
+
+        try (Connection connection = connect()) {
+            if (connection == null) {
+                return 0;
+            }
+
+            PreparedStatement query = connection.prepareStatement(format);
+            query.setInt(1, gameId);
+
+            try (ResultSet res = query.executeQuery()) {
+                if (res.next()) {
+                    return res.getDouble("average_rating");
+                }
+            }
+        }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+
+        return 0;
+    }
+
+    public int getReviewCount(int gameId) {
+        String format = """
+            SELECT COUNT(*) AS review_count
+            FROM reviews
+            WHERE game_id = ?
+            """;
+
+        try (Connection connection = connect()) {
+            if (connection == null) {
+                return 0;
+            }
+
+            PreparedStatement query = connection.prepareStatement(format);
+            query.setInt(1, gameId);
+
+            try (ResultSet res = query.executeQuery()) {
+                if (res.next()) {
+                    return res.getInt("review_count");
+                }
+            }
+        }
+        catch (SQLException e) {
+            System.out.println("Something has gone terribly wrong.");
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+
+        return 0;
+    }
+
+    public ArrayList<ReviewDetails> getReviewDetailsByGameId(int gameId) {
+        String format = """
+            SELECT r.*, u.username, g.game_title
+            FROM reviews r
+            JOIN users u ON r.user_id = u.user_id
+            JOIN games g ON r.game_id = g.game_id
+            WHERE r.game_id = ?
+            ORDER BY r.date_posted DESC, r.review_id DESC
+            """;
+
+        ArrayList<ReviewDetails> reviews = new ArrayList<>();
+
+        try (Connection connection = connect()) {
+            if (connection == null) {
+                return reviews;
+            }
+
+            PreparedStatement query = connection.prepareStatement(format);
+            query.setInt(1, gameId);
+
+            try (ResultSet res = query.executeQuery()) {
+                while (res.next()) {
+                    reviews.add(mapReviewDetails(res));
+                }
+            }
+        }
+        catch (SQLException e) {
+            System.out.println("Something has gone terribly wrong.");
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+
+        return reviews;
+    }
+
+    public ArrayList<ReviewDetails> getReviewDetailsByUserId(int userId) {
+        String format = """
+            SELECT r.*, u.username, g.game_title
+            FROM reviews r
+            JOIN users u ON r.user_id = u.user_id
+            JOIN games g ON r.game_id = g.game_id
+            WHERE r.user_id = ?
+            ORDER BY r.date_posted DESC, r.review_id DESC
+            """;
+
+        ArrayList<ReviewDetails> reviews = new ArrayList<>();
+
+        try (Connection connection = connect()) {
+            if (connection == null) {
+                return reviews;
+            }
+
+            PreparedStatement query = connection.prepareStatement(format);
+            query.setInt(1, userId);
+
+            try (ResultSet res = query.executeQuery()) {
+                while (res.next()) {
+                    reviews.add(mapReviewDetails(res));
+                }
+            }
+        }
+        catch (SQLException e) {
+            System.out.println("Something has gone terribly wrong.");
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+
+        return reviews;
+    }
 }

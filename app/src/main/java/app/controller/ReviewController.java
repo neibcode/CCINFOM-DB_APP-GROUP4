@@ -147,4 +147,41 @@ public class ReviewController {
             return;
         }
     }
+
+    // EXTRA FUNCTIONS FOR FRONT-END DETAILS
+    // Get the average rating of a game
+    public double getAverageRating(int gameId) {
+        if (gameId <= 0) {
+            throw new IllegalArgumentException("Invalid game ID.");
+        }
+
+        return reviewDB.getAverageRating(gameId);
+    }
+
+    // Get the total number of reviews of a game
+    public int getReviewCount(int gameId) {
+        if (gameId <= 0) {
+            throw new IllegalArgumentException("Invalid game ID.");
+        }
+
+        return reviewDB.getReviewCount(gameId);
+    }
+
+    // Get all reviews for a specific game with usernames
+    public ArrayList<ReviewDB.ReviewDetails> getReviewDetailsByGameId(int gameId) {
+        if (gameId <= 0) {
+            throw new IllegalArgumentException("Invalid game ID.");
+        }
+
+        return reviewDB.getReviewDetailsByGameId(gameId);
+    }
+
+    // Get all reviews written by a specific user with game titles
+    public ArrayList<ReviewDB.ReviewDetails> getReviewDetailsByUserId(int userId) {
+        if (userId <= 0) {
+            throw new IllegalArgumentException("Invalid user ID.");
+        }
+
+        return reviewDB.getReviewDetailsByUserId(userId);
+    }
 }
