@@ -36,6 +36,7 @@ public class ReviewRecordPanel extends javax.swing.JPanel {
         ReviewScoreLabel = new javax.swing.JLabel();
         ReviewDateLabel = new javax.swing.JLabel();
 
+        setPreferredSize(new java.awt.Dimension(400, 100));
         setLayout(new java.awt.GridBagLayout());
 
         UsernameLabel.setText("Game Title");

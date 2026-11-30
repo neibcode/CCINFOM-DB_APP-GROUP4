@@ -35,6 +35,7 @@ public class UserRecordPanel extends javax.swing.JPanel {
         Open = new javax.swing.JButton();
         UserDateJoined = new javax.swing.JLabel();
 
+        setPreferredSize(new java.awt.Dimension(400, 100));
         setLayout(new java.awt.GridBagLayout());
 
         Username.setText("Game Title");
