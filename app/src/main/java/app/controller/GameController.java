@@ -25,6 +25,7 @@ public class GameController {
 
         if (game.getGameId() <= 0) {
             System.out.println("Invalid game ID");
+            return false;
         }
 
         return gameDB.updateGame(game);
@@ -34,6 +35,7 @@ public class GameController {
     public boolean archiveGame(int gameId) {
         if (gameId <= 0) {
             System.out.println("Invalid game ID");
+            return false;
         }
 
         return gameDB.archiveGame(gameId);
@@ -43,6 +45,7 @@ public class GameController {
     public Game getGameById(int gameId) {
         if (gameId <= 0) {
             System.out.println("Invalid game ID");
+            return null;
         }
 
         return gameDB.getGameById(gameId);
@@ -61,22 +64,27 @@ public class GameController {
     private void validateGame(Game game) {
         if (game == null) {
             System.out.println("Game cannot be empty");
+            return;
         }
 
         if (game.getGameTitle() == null || game.getGameTitle().isBlank()) {
             System.out.println("Game title cannot be empty");
+            return;
         }
 
         if (game.getGenre() == null || game.getGenre().isBlank()) {
             System.out.println("Game genre cannot be empty");
+            return;
         }
 
         if (game.getPublisher() == null || game.getPublisher().isBlank()) {
             System.out.println("Publisher cannot be empty.");
+            return;
         }
 
         if (game.getReleaseDate() == null) {
             System.out.println("Release date cannot be empty.");
+            return;
         }
     }
 }

@@ -19,6 +19,7 @@ public class UserController {
 
         if (userDB.getUserByUsername(username) != null) {
             System.out.println("Username is already taken");
+            return false;
         }
 
         return userDB.addUser(username, password);
@@ -35,14 +36,17 @@ public class UserController {
     public boolean updatePassword(int userId, String currentPassword, String newPassword) {
         if (userId <= 0) {
             System.out.println("Invalid user ID");
+            return false;
         }
 
         if (currentPassword == null || currentPassword.isBlank()) {
             System.out.println("Current password is required.");
+            return false;
         }
 
         if (newPassword == null || newPassword.isBlank()) {
             System.out.println("New password is required.");
+            return false;
         }
 
         return userDB.updatePassword(userId, currentPassword, newPassword);
@@ -52,6 +56,7 @@ public class UserController {
     public boolean deleteUser(int userId) {
         if (userId <= 0) {
             System.out.println("Invalid user ID");
+            return false;
         }
 
         return userDB.deleteUser(userId);
@@ -61,6 +66,7 @@ public class UserController {
     public User getUserById(int userId) {
         if (userId <= 0) {
             System.out.println("Invalid user ID");
+            return null;
         }
 
         return userDB.getUserById(userId);
@@ -70,6 +76,7 @@ public class UserController {
     public User getUserByUsername(String username) {
         if (username == null || username.isBlank()) {
             System.out.println("Username is required.");
+            return null;
         }
 
         return userDB.getUserByUsername(username.trim());
@@ -89,10 +96,12 @@ public class UserController {
     private void validateUser(String username, String password) {
         if (username == null || username.isBlank()) {
             System.out.println("Username is required.");
+            return;
         }
 
         if (password == null || password.isBlank()) {
             System.out.println("Password is required.");
+            return;
         }
     }
 }

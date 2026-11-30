@@ -57,7 +57,7 @@ public class ReportDB {
     }
 
     // turned to a function so it can be called and not a saved connection bc we only need the connection for operations
-    private Connection connect() throws SQLException {
+    private Connection connect() {
         Connection connection = null;
 
         try {
@@ -140,6 +140,9 @@ public class ReportDB {
         ArrayList<TopGameDetails> report = new ArrayList<>();
 
         try (Connection connection = connect()) {
+            if (connection == null) {
+                return new ArrayList<>();
+            }
             PreparedStatement query = connection.prepareStatement(format.toString());
 
             for(int i = 0; i < parameters.size(); i++) {
