@@ -39,6 +39,7 @@ public class GameRecordPanel extends javax.swing.JPanel {
         Average = new javax.swing.JLabel();
         GameDate = new javax.swing.JLabel();
 
+        setPreferredSize(new java.awt.Dimension(400, 100));
         setLayout(new java.awt.GridBagLayout());
 
         GameTitle.setText("Game Title");

@@ -87,4 +87,15 @@ public class GameController {
             return;
         }
     }
+
+    // EXTRA FUNCTIONS FOR FRONT-END DETAILS
+    // Get all unique genres for dropdown filtering
+    public ArrayList<String> getUniqueGenres() {
+        return gameDB.getUniqueGenres();
+    }
+
+    // Get all unique publishers for dropdown filtering
+    public ArrayList<String> getUniquePublishers() {
+        return gameDB.getUniquePublishers();
+    }
 }

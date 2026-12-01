@@ -306,8 +306,7 @@ public class MainWindow extends javax.swing.JFrame {
         GameResult.setBackground(new java.awt.Color(255, 255, 0));
         GameResult.setMaximumSize(new java.awt.Dimension(400, 32767));
         GameResult.setMinimumSize(new java.awt.Dimension(400, 100));
-        GameResult.setPreferredSize(new java.awt.Dimension(400, 1000));
-        GameResult.setLayout(new java.awt.GridLayout(10, 1, 0, 1));
+        GameResult.setLayout(new java.awt.GridLayout(0, 1, 0, 1));
         GameResultsPane.setViewportView(GameResult);
 
         GameResultsFilterPanel.setBackground(new java.awt.Color(204, 204, 204));
@@ -414,8 +413,7 @@ public class MainWindow extends javax.swing.JFrame {
         ProfileReviewResult.setBackground(new java.awt.Color(255, 255, 0));
         ProfileReviewResult.setMaximumSize(new java.awt.Dimension(400, 32767));
         ProfileReviewResult.setMinimumSize(new java.awt.Dimension(400, 100));
-        ProfileReviewResult.setPreferredSize(new java.awt.Dimension(400, 1000));
-        ProfileReviewResult.setLayout(new java.awt.GridLayout(10, 1, 0, 1));
+        ProfileReviewResult.setLayout(new java.awt.GridLayout(0, 1, 0, 1));
         ProfileReviewsResultPanel.setViewportView(ProfileReviewResult);
 
         UserResultsFilterPanel1.setBackground(new java.awt.Color(204, 204, 204));
@@ -476,8 +474,7 @@ public class MainWindow extends javax.swing.JFrame {
         UserResult.setBackground(new java.awt.Color(255, 255, 0));
         UserResult.setMaximumSize(new java.awt.Dimension(400, 32767));
         UserResult.setMinimumSize(new java.awt.Dimension(400, 100));
-        UserResult.setPreferredSize(new java.awt.Dimension(400, 1000));
-        UserResult.setLayout(new java.awt.GridLayout(10, 1, 0, 1));
+        UserResult.setLayout(new java.awt.GridLayout(0, 1, 0, 1));
         UserResultsPanel.setViewportView(UserResult);
 
         UserResultsFilterPanel.setBackground(new java.awt.Color(204, 204, 204));
@@ -536,8 +533,7 @@ public class MainWindow extends javax.swing.JFrame {
         RecordResults.setBackground(new java.awt.Color(255, 255, 0));
         RecordResults.setMaximumSize(new java.awt.Dimension(400, 32767));
         RecordResults.setMinimumSize(new java.awt.Dimension(400, 100));
-        RecordResults.setPreferredSize(new java.awt.Dimension(400, 1000));
-        RecordResults.setLayout(new java.awt.GridLayout(10, 1, 0, 1));
+        RecordResults.setLayout(new java.awt.GridLayout(0, 1, 0, 1));
         RecordsResultsPanel.setViewportView(RecordResults);
 
         javax.swing.GroupLayout RecordsScreenLayout = new javax.swing.GroupLayout(RecordsScreen);
@@ -638,8 +634,7 @@ public class MainWindow extends javax.swing.JFrame {
         GameReviewResult.setBackground(new java.awt.Color(255, 255, 0));
         GameReviewResult.setMaximumSize(new java.awt.Dimension(400, 32767));
         GameReviewResult.setMinimumSize(new java.awt.Dimension(400, 100));
-        GameReviewResult.setPreferredSize(new java.awt.Dimension(400, 1000));
-        GameReviewResult.setLayout(new java.awt.GridLayout(10, 1, 0, 1));
+        GameReviewResult.setLayout(new java.awt.GridLayout(0, 1, 0, 1));
         GameReviewsPane.setViewportView(GameReviewResult);
 
         GameReviewsFilterPanel.setBackground(new java.awt.Color(204, 204, 204));

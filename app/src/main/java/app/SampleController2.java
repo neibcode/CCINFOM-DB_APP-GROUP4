@@ -41,6 +41,12 @@ public class SampleController2 {
         MainWindow.addUserRecord("JustinWongg", "Oct 9");
         MainWindow.addProfileReviewRecord("Streetfighter", "Super cool", "Jan 10", 4.5f);
         MainWindow.addRecordRecord("Streetfighter", "Capcom", "Jan 9", 4.5f);
+        for(int i = 0; i < 12; i++){
+            MainWindow.addGameRecord("Streetfighter", "Capcom", "Jan 9", 4.5f);
+            MainWindow.addUserRecord("JustinWongg", "Oct 9");
+            MainWindow.addProfileReviewRecord("Streetfighter", "Super cool", "Jan 10", 4.5f);
+            MainWindow.addRecordRecord("Streetfighter", "Capcom", "Jan 9", 4.5f);
+        }
     }
 
     class MainFrameListener implements ActionListener{

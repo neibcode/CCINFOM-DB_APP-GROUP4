@@ -288,4 +288,67 @@ public class GameDB {
 
         return null;
     }
+
+    // additional queries for features inside front-end
+    public ArrayList<String> getUniqueGenres() {
+        ArrayList<String> genres = new ArrayList<>();
+
+        String format = """
+            SELECT DISTINCT TRIM(genre) COLLATE NOCASE AS genre
+            FROM games
+            WHERE archived = 0
+            AND genre IS NOT NULL
+            AND TRIM(genre) <> ''
+            ORDER BY genre COLLATE NOCASE
+            """;
+
+        try (Connection connection = connect()) {
+            if (connection == null) {
+                return genres;
+            }
+
+            try (PreparedStatement query = connection.prepareStatement(format);
+                 ResultSet res = query.executeQuery()) {
+                    while (res.next()) {
+                        genres.add(res.getString("genre"));
+                    }
+                }
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+
+        return genres;
+    }
+
+    public ArrayList<String> getUniquePublishers() {
+        ArrayList<String> publishers = new ArrayList<>();
+
+        String format = """
+            SELECT DISTINCT TRIM(publisher) COLLATE NOCASE AS publisher
+            FROM games
+            WHERE archived = 0
+            AND publisher IS NOT NULL
+            AND TRIM(publisher) <> ''
+            ORDER BY publisher COLLATE NOCASE
+            """;
+
+        try (Connection connection = connect()) {
+            if (connection == null) {
+                return publishers;
+            }
+
+            try (PreparedStatement query = connection.prepareStatement(format);
+                 ResultSet res = query.executeQuery()) {
+                    while (res.next()) {
+                        publishers.add(res.getString("publisher"));
+                    }
+                }
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+
+        return publishers;
+    }
 }
