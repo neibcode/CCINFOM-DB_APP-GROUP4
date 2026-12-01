@@ -320,6 +320,7 @@
             <Component class="javax.swing.JButton" name="addGameButton">
               <Properties>
                 <Property name="text" type="java.lang.String" value="+"/>
+                <Property name="actionCommand" type="java.lang.String" value="addGame"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addGameButtonActionPerformed"/>
@@ -519,7 +520,7 @@
                                   <Component id="ProfileDateJoined" min="-2" max="-2" attributes="0"/>
                                   <Component id="deleteAccountButton" alignment="0" min="-2" max="-2" attributes="0"/>
                               </Group>
-                              <EmptySpace pref="83" max="32767" attributes="0"/>
+                              <EmptySpace pref="13" max="32767" attributes="0"/>
                           </Group>
                           <Group type="103" rootIndex="1" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
@@ -533,7 +534,7 @@
                     <DimensionLayout dim="1">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="1" attributes="0">
-                              <EmptySpace pref="133" max="32767" attributes="0"/>
+                              <EmptySpace pref="130" max="32767" attributes="0"/>
                               <Component id="ProfileDateJoined" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
                               <Component id="deleteAccountButton" min="-2" max="-2" attributes="0"/>
@@ -971,6 +972,7 @@
                     <Component class="javax.swing.JButton" name="archiveButton">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Archive"/>
+                        <Property name="actionCommand" type="java.lang.String" value="archive"/>
                       </Properties>
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="archiveButtonActionPerformed"/>
@@ -984,6 +986,7 @@
                     <Component class="javax.swing.JButton" name="addReviewButton">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Add Review"/>
+                        <Property name="actionCommand" type="java.lang.String" value="addReview"/>
                       </Properties>
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addReviewButtonActionPerformed"/>

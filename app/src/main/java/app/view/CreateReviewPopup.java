@@ -50,9 +50,11 @@ public class CreateReviewPopup extends javax.swing.JDialog {
         jScrollPane1.setViewportView(reviewTextField);
 
         cancelButton.setText("Cancel");
+        cancelButton.setActionCommand("cancelReview");
         cancelButton.addActionListener(this::cancelButtonActionPerformed);
 
         submitButton.setText("Submit");
+        submitButton.setActionCommand("submitReview");
         submitButton.addActionListener(this::submitButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -103,15 +105,12 @@ public class CreateReviewPopup extends javax.swing.JDialog {
 
     private void cancelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelButtonActionPerformed
         // TODO add your handling code here:
-        this.ratingTextField.setText("");
-        this.reviewTextField.setText("");
-        this.setVisible(false);
     }//GEN-LAST:event_cancelButtonActionPerformed
 
     private void submitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitButtonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_submitButtonActionPerformed
-
+    
     /**
      * @param args the command line arguments
      */
@@ -148,7 +147,26 @@ public class CreateReviewPopup extends javax.swing.JDialog {
             }
         });
     }
-
+    
+    public void resetInput(){
+        this.ratingTextField.setText("");
+        this.reviewTextField.setText("");
+    }
+    
+    public void addActionListener(java.awt.event.ActionListener listener){
+        this.submitButton.addActionListener(listener);
+        this.cancelButton.addActionListener(listener);
+        
+    }
+    
+    public String getRating(){
+        return this.ratingTextField.getText();
+    }
+    
+    public String getReview(){
+        return this.reviewTextField.getText();
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel GameReviewLabel;
     private javax.swing.JLabel RatingLabel;

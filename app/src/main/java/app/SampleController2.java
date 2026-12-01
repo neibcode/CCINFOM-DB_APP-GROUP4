@@ -1,5 +1,7 @@
 package app;
 
+import app.view.CreateReviewPopup;
+import app.view.CreateGamePopup;
 import app.view.WelcomeScreen;
 import app.view.MainFrame;
 import app.view.HomeScreen;
@@ -11,10 +13,13 @@ public class SampleController2 {
     private HomeScreen homeScreen;
     private MainFrame gui;
     private app.view.MainWindow MainWindow;
+    private CreateGamePopup newGamePopup= new CreateGamePopup(gui, true); 
+    private CreateReviewPopup newReviewPopup = new CreateReviewPopup(gui, true);
+    
     public static void main(String[] args){
         new SampleController2();
     }
-
+        
     public SampleController2(){
         /*
         welcomeScreen = new WelcomeScreen();
@@ -29,6 +34,8 @@ public class SampleController2 {
         MainWindow = new app.view.MainWindow();
         MainWindow.setVisible(true);
         MainWindow.addActionListener(new MainFrameListener());
+        newGamePopup.addActionListener(new MainFrameListener());
+        newReviewPopup.addActionListener(new MainFrameListener());
         
         MainWindow.addGameRecord("Streetfighter", "Capcom", "Jan 9", 4.5f);
         MainWindow.addUserRecord("JustinWongg", "Oct 9");
@@ -86,6 +93,44 @@ public class SampleController2 {
                     MainWindow.changePanelScreen("profile");
                     MainWindow.setProfileText("JustinWongg", "Jan 20, 2020");
                     break;
+                    
+                case "archive":
+                    System.out.println("Archive/unarchive game.");
+                    break;
+                    
+                // Create game popup events
+                case "addGame":
+                    System.out.println("Open Create Game popup.");
+                    newGamePopup.setVisible(true);
+                    break;
+                case "cancelGame":
+                    System.out.println("Cancel adding game.");
+                    newGamePopup.resetInput();
+                    newGamePopup.setVisible(false);
+                    break;
+                case "submitGame":
+                    System.out.println("Submitted Game.");
+                    break;
+                
+                // Create review popup events
+                case "addReview":
+                    System.out.println("Open Create Review popup.");
+                    newReviewPopup.setVisible(true);
+                    break;
+                case "cancelReview":
+                    System.out.println("Cancel adding review.");
+                    newReviewPopup.resetInput();
+                    newReviewPopup.setVisible(false);
+                    break;
+                case "submitReview":    
+                    System.out.println("Submitted review.");
+                    break;
+                    
+                // delete account
+                case "Delete Account":
+                    System.out.println("Delete account.");
+                    System.exit(0);
+                    
                 default:
                     break;
             }

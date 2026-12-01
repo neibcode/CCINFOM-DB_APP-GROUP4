@@ -11,7 +11,7 @@ package app.view;
 public class MainWindow extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainWindow.class.getName());
-
+    
     /**
      * Creates new form MainWindow
      */
@@ -279,6 +279,7 @@ public class MainWindow extends javax.swing.JFrame {
         SearchPanel.add(recordsButton, gridBagConstraints);
 
         addGameButton.setText("+");
+        addGameButton.setActionCommand("addGame");
         addGameButton.addActionListener(this::addGameButtonActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 6;
@@ -380,7 +381,7 @@ public class MainWindow extends javax.swing.JFrame {
                 .addGroup(ProfilePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(ProfileDateJoined)
                     .addComponent(deleteAccountButton))
-                .addContainerGap(83, Short.MAX_VALUE))
+                .addContainerGap(13, Short.MAX_VALUE))
             .addGroup(ProfilePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(ProfilePanelLayout.createSequentialGroup()
                     .addContainerGap()
@@ -390,7 +391,7 @@ public class MainWindow extends javax.swing.JFrame {
         ProfilePanelLayout.setVerticalGroup(
             ProfilePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ProfilePanelLayout.createSequentialGroup()
-                .addContainerGap(133, Short.MAX_VALUE)
+                .addContainerGap(130, Short.MAX_VALUE)
                 .addComponent(ProfileDateJoined)
                 .addGap(55, 55, 55)
                 .addComponent(deleteAccountButton)
@@ -611,6 +612,7 @@ public class MainWindow extends javax.swing.JFrame {
         GameDescPanel.add(GameGenreLabel, gridBagConstraints);
 
         archiveButton.setText("Archive");
+        archiveButton.setActionCommand("archive");
         archiveButton.addActionListener(this::archiveButtonActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -618,6 +620,7 @@ public class MainWindow extends javax.swing.JFrame {
         GameDescPanel.add(archiveButton, gridBagConstraints);
 
         addReviewButton.setText("Add Review");
+        addReviewButton.setActionCommand("addReview");
         addReviewButton.addActionListener(this::addReviewButtonActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
@@ -730,8 +733,6 @@ public class MainWindow extends javax.swing.JFrame {
 
     private void addGameButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addGameButtonActionPerformed
         // TODO add your handling code here:
-        CreateGamePopup newGame =   new CreateGamePopup(this, true);
-        newGame.setVisible(true);
     }//GEN-LAST:event_addGameButtonActionPerformed
 
     private void profileButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_profileButtonActionPerformed
@@ -744,8 +745,6 @@ public class MainWindow extends javax.swing.JFrame {
 
     private void addReviewButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addReviewButtonActionPerformed
         // TODO add your handling code here:
-        CreateReviewPopup newReview = new CreateReviewPopup(this, true);
-        newReview.setVisible(true);
     }//GEN-LAST:event_addReviewButtonActionPerformed
 
     private void deleteAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteAccountButtonActionPerformed
@@ -845,7 +844,6 @@ public class MainWindow extends javax.swing.JFrame {
     private javax.swing.JLabel welcomeLabel;
     private javax.swing.JPanel welcomePanel;
     // End of variables declaration//GEN-END:variables
-    
     private java.awt.event.ActionListener listener;
     
     public void addActionListener(java.awt.event.ActionListener listener){
@@ -854,8 +852,14 @@ public class MainWindow extends javax.swing.JFrame {
         searchButton.addActionListener(listener);
         recordsButton.addActionListener(listener);
         profileButton.addActionListener(listener);
+        addGameButton.addActionListener(listener);
+        addReviewButton.addActionListener(listener);
+        archiveButton.addActionListener(listener);
+        deleteAccountButton.addActionListener(listener);
+        
         GameResultsFilter.addActionListener(listener);
         UserResultsFilter.addActionListener(listener);
+        
         
         this.listener = listener;
     }
@@ -877,7 +881,7 @@ public class MainWindow extends javax.swing.JFrame {
     }
     
     public String getPassword(){
-        return new String(passwordField.getPassword());
+        return passwordField.getPassword().toString();
     }
     
     //Search Functions

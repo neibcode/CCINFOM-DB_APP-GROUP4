@@ -3,6 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package app.view;
+import app.model.Game;
+import app.controller.GameController;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 /**
  *
@@ -11,13 +15,14 @@ package app.view;
 public class CreateGamePopup extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CreateGamePopup.class.getName());
-
+    
     /**
      * Creates new form CreateGamePopup
      */
     public CreateGamePopup(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        
     }
 
     /**
@@ -68,9 +73,11 @@ public class CreateGamePopup extends javax.swing.JDialog {
         jScrollPane1.setViewportView(descTextField);
 
         cancelButton.setText("Cancel");
+        cancelButton.setActionCommand("cancelGame");
         cancelButton.addActionListener(this::cancelButtonActionPerformed);
 
         submitButton.setText("Submit");
+        submitButton.setActionCommand("submitGame");
         submitButton.addActionListener(this::submitButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -170,18 +177,46 @@ public class CreateGamePopup extends javax.swing.JDialog {
 
     private void cancelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelButtonActionPerformed
         // TODO add your handling code here:
-        this.titleTextField.setText("");
-        this.publisherTextField.setText("");
-        this.dateTextField.setText("");
-        this.genreTextField.setText("");
-        this.descTextField.setText("");
-        this.setVisible(false);
     }//GEN-LAST:event_cancelButtonActionPerformed
 
     private void submitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitButtonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_submitButtonActionPerformed
-
+    
+    
+    public void addActionListener(java.awt.event.ActionListener listener){
+        this.submitButton.addActionListener(listener);
+        this.cancelButton.addActionListener(listener);
+        
+    }
+    
+    public void resetInput(){
+        this.titleTextField.setText("");
+        this.publisherTextField.setText("");
+        this.dateTextField.setText("");
+        this.genreTextField.setText("");
+        this.descTextField.setText("");
+    }
+    
+    public String getGameTitle(){
+        return this.titleTextField.getText();
+    }
+    
+    public String getPublisher(){
+        return this.publisherTextField.getText();
+    }
+    
+    public String getDate(){
+        return this.dateTextField.getText();
+    }
+    
+    public String getGenre(){
+        return this.genreTextField.getText();
+    }
+    
+    public String getDescription(){
+        return this.descTextField.getText();
+    }
     /**
      * @param args the command line arguments
      */
@@ -218,7 +253,8 @@ public class CreateGamePopup extends javax.swing.JDialog {
             }
         });
     }
-
+    
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel DatePublishedLabel;
     private javax.swing.JLabel DescriptionLabel;
