@@ -311,7 +311,7 @@ public class MainWindow extends javax.swing.JFrame {
 
         GameResultsFilterPanel.setBackground(new java.awt.Color(204, 204, 204));
 
-        GameResultsFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "\"None\"", "\"Publisher Desc\"", "\"Publisher Asc\"", "\"Date Desc\"", "\"Date Asc\"", "\"Rating Desc\"", "\"Rating Asc\"", "\"Genre Desc\"", "\"Genre Asc\"", "\"Archive Desc\"", "\"Archive Asc\"" }));
+        GameResultsFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Title", "Publisher", "Date Desc", "Date Asc", "Rating Desc", "Rating Asc", "Genre", "Archived" }));
         GameResultsFilter.setActionCommand("GameResultsFilterChanged");
         GameResultsFilter.addActionListener(this::GameResultsFilterActionPerformed);
 

@@ -28,6 +28,7 @@ public class GameDB {
             }
         } catch (SQLException e) {
             System.out.println("Something has gone terribly wrong");
+            System.out.println(e.getMessage());
         }
 
         return connection;
