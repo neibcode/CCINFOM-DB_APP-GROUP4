@@ -1,442 +1,682 @@
 package app;
 
+import app.controller.GameController;
+import app.controller.ReportController;
+import app.controller.ReviewController;
+import app.controller.UserController;
+import app.database.ReportDB;
 import app.database.ReviewDB;
-import app.view.CreateReviewPopup;
+import app.model.Game;
+import app.model.Review;
+import app.model.User;
 import app.view.CreateGamePopup;
+import app.view.CreateReviewPopup;
 import app.view.DatePopUp;
-import app.view.WelcomeScreen;
-import app.view.MainFrame;
-import app.view.HomeScreen;
+import app.view.MainWindow;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import app.model.*;
-import app.controller.*;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Comparator;
-import app.model.*;
-import app.controller.*;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Comparator;
-import app.database.ReportDB;
+import java.util.HashMap;
+
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 
 public class SampleController2 {
-    private WelcomeScreen welcomeScreen;
-    private HomeScreen homeScreen;
-    private MainFrame gui;
-    private app.view.MainWindow MainWindow;
-    private CreateGamePopup newGamePopup= new CreateGamePopup(gui, true); 
-    private CreateReviewPopup newReviewPopup = new CreateReviewPopup(gui, true);
-    private GameController gameController;
-    private ReviewController reviewController;
-    private ReportController reportController;
-    private UserController userController;
-    private DatePopUp newDatePopUp = new DatePopUp(gui, true);
+
+    private final MainWindow mainWindow;
+    private final CreateGamePopup newGamePopup;
+    private final CreateReviewPopup newReviewPopup;
+    private final DatePopUp newDatePopUp;
+
+    private final GameController gameController = new GameController();
+    private final ReviewController reviewController = new ReviewController();
+    private final ReportController reportController = new ReportController();
+    private final UserController userController = new UserController();
 
     private User currentUser;
     private Game selectedGame;
-    private User selectedProfile;   //this isnt the current Logged In User, this is for the results
+    private User selectedProfile;
 
-    public static void main(String[] args){
-        new SampleController2();
-    }
-        
-    public SampleController2(){
-        /*
-        welcomeScreen = new WelcomeScreen();
-        welcomeScreen.addWelcomeListener(new WelcomeScreenListener());
-        homeScreen = new HomeScreen();
-        homeScreen.addHomeScreenListener(new HomeScreenListener());
-        gui = new MainFrame(welcomeScreen, homeScreen);
-
-        gui.showWelcomeScreen();
-        */
-        
-        MainWindow = new app.view.MainWindow();
-        MainWindow.setVisible(true);
-        MainWindow.addActionListener(new MainFrameListener());
-        newGamePopup.addActionListener(new MainFrameListener());
-        newReviewPopup.addActionListener(new MainFrameListener());
-        newDatePopUp.addActionListener(new MainFrameListener());
-
-        gameController = new GameController();
-        reviewController = new ReviewController();
-        reportController = new ReportController();
-        userController = new UserController();
-
-        currentUser = new User("Default");
-        /*
-        MainWindow.addGameRecord("Streetfighter", "Capcom", "Jan 9", 4.5f);
-        MainWindow.addUserRecord("JustinWongg", "Oct 9");
-        MainWindow.addProfileReviewRecord("Streetfighter", "Super cool", "Jan 10", 4.5f);
-        MainWindow.addRecordRecord("Streetfighter", "Capcom", "Jan 9", 4.5f);
-        for(int i = 0; i < 12; i++){
-            MainWindow.addGameRecord("Streetfighter", "Capcom", "Jan 9", 4.5f);
-            MainWindow.addUserRecord("JustinWongg", "Oct 9");
-            MainWindow.addProfileReviewRecord("Streetfighter", "Super cool", "Jan 10", 4.5f);
-            MainWindow.addRecordRecord("Streetfighter", "Capcom", "Jan 9", 4.5f);
-        */
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(SampleController2::new);
     }
 
-    class MainFrameListener implements ActionListener{
-        public void actionPerformed(ActionEvent e){
+    public SampleController2() {
+        mainWindow = new MainWindow();
+
+        newGamePopup = new CreateGamePopup(mainWindow, true);
+        newReviewPopup = new CreateReviewPopup(mainWindow, true);
+        newDatePopUp = new DatePopUp(mainWindow, true);
+
+        MainFrameListener listener = new MainFrameListener();
+
+        mainWindow.addActionListener(listener);
+        newGamePopup.addActionListener(listener);
+        newReviewPopup.addActionListener(listener);
+        newDatePopUp.addActionListener(listener);
+
+        mainWindow.setVisible(true);
+    }
+
+    class MainFrameListener implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
             String[] parts = e.getActionCommand().split(":", 2);
             String action = parts[0];
 
             switch (action) {
-                case "LOGIN":
-                    System.out.println(MainWindow.getPassword());
-                    User loggedInUser = userController.login(MainWindow.getUsername(), MainWindow.getPassword());
 
-                    if (loggedInUser == null) {
-                        System.out.println("Invalid username/password");
-                    }
-                    else {
-                        currentUser = loggedInUser;
-                        System.out.println("Logged in\nUsername: " + MainWindow.getUsername() + "\nPassword: " + MainWindow.getPassword());
-                        MainWindow.changeWindowScreen("home");
-                    }
+                case "LOGIN": {
+                    User user = userController.login(
+                        mainWindow.getUsername(),
+                        mainWindow.getPassword()
+                    );
 
-                    break;
-                case "SIGNUP":
-                    boolean success = userController.registerUser(MainWindow.getUsername(), MainWindow.getPassword());
-                    if (success) {
-                        System.out.println("Signed up\nUsername: " + MainWindow.getUsername() + "\nPassword: " + MainWindow.getPassword());
-                    }
-                    else {
-                        System.out.println("Invalid username!");
+                    if (user == null) {
+                        JOptionPane.showMessageDialog(
+                            mainWindow, "Invalid username or password.");
+                    } else {
+                        currentUser = user;
+                        selectedProfile = user;
+
+                        mainWindow.changeWindowScreen("home");
+                        showGameResults();
+                        mainWindow.changePanelScreen("gameResults");
                     }
                     break;
+                }
+
+                case "SIGNUP": {
+                    boolean success = userController.registerUser(
+                        mainWindow.getUsername(),
+                        mainWindow.getPassword()
+                    );
+
+                    JOptionPane.showMessageDialog(
+                        mainWindow,
+                        success
+                            ? "Registration successful. You can now log in."
+                            : "Registration failed. Check the username and password."
+                    );
+                    break;
+                }
+
                 case "search":
-                    String searchFilter = MainWindow.getSearchFilter();
-                    switch (searchFilter){
-                        case "in Games":
-                            System.out.println("Searching for \"" + MainWindow.getSearchField() + "\" " + searchFilter);
-                            showGameResults();
-                            MainWindow.changePanelScreen("gameResults");
-                           break;
-                        case "in Users":
-                            System.out.println("Searching for \"" + MainWindow.getSearchField() + "\" " + searchFilter);
-                            MainWindow.changePanelScreen("userResults");
-                            break;
-                        default:
-                            break;
+                    if ("in Games".equals(mainWindow.getSearchFilter())) {
+                        showGameResults();
+                        mainWindow.changePanelScreen("gameResults");
+                    } else if ("in Users".equals(mainWindow.getSearchFilter())) {
+                        showUserResults();
+                        mainWindow.changePanelScreen("userResults");
                     }
                     break;
+
                 case "GameResultsFilterChanged":
-                    System.out.println(MainWindow.getGameRecordFilter());
                     showGameResults();
                     break;
+
                 case "UserResultsFilterChanged":
-                    System.out.println(MainWindow.getUserRecordFilter());
+                    showUserResults();
                     break;
+
+                case "GameReviewsFilterChanged":
+                    showGameReviewResults();
+                    break;
+
+                case "ProfileReviewsFilterChanged":
+                    showProfileReviewResults();
+                    break;
+
                 case "records":
-                    System.out.println("Reports");
                     newDatePopUp.resetInput();
                     newDatePopUp.setVisible(true);
                     break;
-                case "submitDate":
-                    MainWindow.changePanelScreen("recordResults");
-                    ArrayList<ReportDB.TopGameDetails> reportGames = reportController.getTopGamesReport(LocalDate.parse(newDatePopUp.getStartDate()),LocalDate.parse(newDatePopUp.getEndDate()), 10, "", "");
-                    System.out.println("Size: " + reportGames.size());
-                    for(ReportDB.TopGameDetails topGame: reportGames){
-                        MainWindow.addRecordRecord(topGame.getGameTitle(), topGame.getPublisher(), gameController.getGameById(topGame.getGameId()).getReleaseDate().toString(), (float)topGame.getAverageRating(), topGame.getGameId());
+
+                case "submitDate": {
+                    try {
+                        LocalDate start = LocalDate.parse(
+                            newDatePopUp.getStartDate().trim());
+
+                        LocalDate end = LocalDate.parse(
+                            newDatePopUp.getEndDate().trim());
+
+                        if (end.isBefore(start)) {
+                            JOptionPane.showMessageDialog(
+                                mainWindow,
+                                "End date cannot be before start date."
+                            );
+                            break;
+                        }
+
+                        ArrayList<ReportDB.TopGameDetails> reportGames =
+                            reportController.getTopGamesReport(
+                                start, end, 10, "", ""
+                            );
+
+                        mainWindow.clearRecordResults();
+
+                        for (ReportDB.TopGameDetails top : reportGames) {
+                            Game game = gameController.getGameById(
+                                top.getGameId());
+
+                            if (game == null) {
+                                continue;
+                            }
+
+                            mainWindow.addRecordRecord(
+                                top.getGameTitle(),
+                                top.getPublisher(),
+                                game.getReleaseDate().toString(),
+                                (float) top.getAverageRating(),
+                                top.getGameId()
+                            );
+                        }
+
+                        mainWindow.changePanelScreen("recordResults");
+
+                        newDatePopUp.setVisible(false);
+                        newDatePopUp.resetInput();
+
+                        if (reportGames.isEmpty()) {
+                            JOptionPane.showMessageDialog(
+                                mainWindow,
+                                "No games found for that date range."
+                            );
+                        }
+
+                    } catch (DateTimeParseException ex) {
+                        JOptionPane.showMessageDialog(
+                            mainWindow, "Enter dates as YYYY-MM-DD.");
                     }
+                    break;
+                }
+
                 case "cancelDate":
                     newDatePopUp.setVisible(false);
                     newDatePopUp.resetInput();
                     break;
+
                 case "profile":
-                    System.out.println("Profile");
-                    MainWindow.changePanelScreen("profile");
-                    MainWindow.setProfileText(currentUser.getUsername(), currentUser.getDateJoined().toString());
+                    selectedProfile = currentUser;
+                    showProfile();
+                    break;
 
-                    ArrayList<Review> reviews = reviewController.getReviewsByUserId(currentUser.getUserId());
-
-                    for (Review review : reviews)
-                    {
-                        Game gameDetail = gameController.getGameById(review.getGameId());
-                        MainWindow.addProfileReviewRecord(gameDetail.getGameTitle(), gameDetail.getPublisher(), review.getDatePosted().toString(), (float) review.getRating());
+                case "archive": {
+                    if (selectedGame == null || selectedGame.isArchived()) {
+                        break;
                     }
-                    break;
 
-                case "archive":
-                    gameController.archiveGame(selectedGame.getGameId());
-                    System.out.println("Archive/unarchive game.");
-                    break;
+                    int answer = JOptionPane.showConfirmDialog(
+                        mainWindow,
+                        "Archive this game?",
+                        "Confirm",
+                        JOptionPane.YES_NO_OPTION
+                    );
 
-                //Opening each record
-                case "game":
-                    if (parts.length > 1) {
-                        MainWindow.clearReviewRecords();
-                        MainWindow.changePanelScreen("game");
-                        selectedGame = gameController.getGameById(Integer.parseInt(parts[1]));
-                        MainWindow.setGameText(selectedGame.getGameTitle(), selectedGame.getPublisher(), selectedGame.getReleaseDate().toString(), selectedGame.getDescription(), selectedGame.getGenre(), (float)reviewController.getAverageRating(selectedGame.getGameId()));
+                    if (answer == JOptionPane.YES_OPTION) {
+                        if (gameController.archiveGame(selectedGame.getGameId())) {
+                            selectedGame = gameController.getGameById(
+                                selectedGame.getGameId());
 
-                        ArrayList<Review> gameReviews = reviewController.getReviewsByGameId(selectedGame.getGameId());
-                        for(Review review: gameReviews){
-                            MainWindow.addGameReviewRecord(userController.getUserById(review.getUserId()).getUsername(), review.getReviewText(), review.getDatePosted().toString(), (float)review.getRating());
+                            showGameResults();
+                            mainWindow.changePanelScreen("gameResults");
+                        } else {
+                            JOptionPane.showMessageDialog(
+                                mainWindow, "Could not archive the game.");
                         }
                     }
                     break;
+                }
 
-                case "user":
-                    if (parts.length > 1) {
-                        MainWindow.clearUserResults();
-                        MainWindow.changePanelScreen("profile");
-                        selectedProfile = userController.getUserById((Integer.parseInt(parts[1])));
-                        if(selectedProfile.getAccountStatus().equals("Deleted")){   //CHECK whatever accountStatus val is
-                            MainWindow.setProfileText("Deleted", selectedProfile.getDateJoined().toString());
-                        }else{
-                            MainWindow.setProfileText(selectedProfile.getUsername(), selectedProfile.getDateJoined().toString());
+                case "game": {
+                    if (parts.length < 2) {
+                        break;
+                    }
+
+                    try {
+                        selectedGame = gameController.getGameById(
+                            Integer.parseInt(parts[1]));
+
+                        if (selectedGame == null) {
+                            JOptionPane.showMessageDialog(
+                                mainWindow, "Game not found.");
+                            break;
                         }
 
-                        ArrayList<Review> profileReviews = reviewController.getReviewsByUserId(selectedProfile.getUserId());
-                        for(Review review: profileReviews){
-                            MainWindow.addProfileReviewRecord(gameController.getGameById(review.getGameId()).getGameTitle(), review.getReviewText(),review.getDatePosted().toString(), (float)review.getRating());
-                        }
+                        showGameDetails();
+
+                    } catch (NumberFormatException ex) {
+                        JOptionPane.showMessageDialog(
+                            mainWindow, "Invalid game ID.");
                     }
                     break;
-                    
-                // Create game popup events
+                }
+
+                case "user": {
+                    if (parts.length < 2) {
+                        break;
+                    }
+
+                    try {
+                        selectedProfile = userController.getUserById(
+                            Integer.parseInt(parts[1]));
+
+                        showProfile();
+
+                    } catch (NumberFormatException ex) {
+                        JOptionPane.showMessageDialog(
+                            mainWindow, "Invalid user ID.");
+                    }
+                    break;
+                }
+
                 case "addGame":
-                    System.out.println("Open Create Game popup.");
                     newGamePopup.setVisible(true);
                     break;
+
                 case "cancelGame":
-                    System.out.println("Cancel adding game.");
                     newGamePopup.resetInput();
                     newGamePopup.setVisible(false);
                     break;
-                case "submitGame":  //Adds newGame to the DB
-                    System.out.println("Submitted Game.");
-                    Game newGame = new Game(newGamePopup.getGameTitle(), newGamePopup.getDescription(), newGamePopup.getGenre(), newGamePopup.getPublisher(), LocalDate.parse(newGamePopup.getDate()), false);
-                    System.out.println(gameController.addGame(newGame));
-                    newGamePopup.setVisible(false);
-                    newGamePopup.resetInput();
+
+                case "submitGame": {
+                    try {
+                        Game game = new Game(
+                            newGamePopup.getGameTitle(),
+                            newGamePopup.getDescription(),
+                            newGamePopup.getGenre(),
+                            newGamePopup.getPublisher(),
+                            LocalDate.parse(newGamePopup.getDate().trim()),
+                            false
+                        );
+
+                        if (gameController.addGame(game)) {
+                            newGamePopup.setVisible(false);
+                            newGamePopup.resetInput();
+
+                            showGameResults();
+                            mainWindow.changePanelScreen("gameResults");
+                        } else {
+                            JOptionPane.showMessageDialog(
+                                mainWindow,
+                                "Could not add game. Check required fields."
+                            );
+                        }
+
+                    } catch (DateTimeParseException ex) {
+                        JOptionPane.showMessageDialog(
+                            mainWindow,
+                            "Enter the release date as YYYY-MM-DD."
+                        );
+                    }
                     break;
-                
-                // Create review popup events
+                }
+
                 case "addReview":
-                    System.out.println("Open Create Review popup.");
-                    newReviewPopup.setVisible(true);
+                    if (currentUser != null &&
+                        selectedGame != null &&
+                        !selectedGame.isArchived()) {
+                        newReviewPopup.setVisible(true);
+                    }
                     break;
+
                 case "cancelReview":
-                    System.out.println("Cancel adding review.");
                     newReviewPopup.resetInput();
                     newReviewPopup.setVisible(false);
                     break;
-                case "submitReview":    
-                    System.out.println("Submitted review.");
-                    reviewController.addReview(currentUser, selectedGame.getGameId(), Double.parseDouble(newReviewPopup.getRating()), newReviewPopup.getReview());
-                    MainWindow.addGameReviewRecord(currentUser.getUsername(), newReviewPopup.getReview(), LocalDate.now().toString(), Float.parseFloat(newReviewPopup.getRating()));
-                    newReviewPopup.setVisible(false);
-                    newReviewPopup.resetInput();
+
+                case "submitReview": {
+                    if (currentUser == null || selectedGame == null) {
+                        break;
+                    }
+
+                    try {
+                        double rating = Double.parseDouble(
+                            newReviewPopup.getRating().trim());
+
+                        boolean success = reviewController.addReview(
+                            currentUser,
+                            selectedGame.getGameId(),
+                            rating,
+                            newReviewPopup.getReview()
+                        );
+
+                        if (success) {
+                            newReviewPopup.setVisible(false);
+                            newReviewPopup.resetInput();
+
+                            showGameDetails();
+                        } else {
+                            JOptionPane.showMessageDialog(
+                                mainWindow,
+                                "Review not saved. Check the rating or whether you already reviewed the game."
+                            );
+                        }
+
+                    } catch (NumberFormatException ex) {
+                        JOptionPane.showMessageDialog(
+                            mainWindow,
+                            "Rating must be a number between 1 and 5."
+                        );
+                    }
                     break;
-                    
-                // delete account
-                case "Delete Account":
-                    userController.deleteUser(currentUser.getUserId());
-                    System.out.println("Delete account.");
-                    System.exit(0);
-                    
+                }
+
+                case "Delete Account": {
+                    if (currentUser == null ||
+                        selectedProfile == null ||
+                        selectedProfile.getUserId() != currentUser.getUserId()) {
+                        break;
+                    }
+
+                    int answer = JOptionPane.showConfirmDialog(
+                        mainWindow,
+                        "Delete your account?",
+                        "Confirm",
+                        JOptionPane.YES_NO_OPTION
+                    );
+
+                    if (answer == JOptionPane.YES_OPTION) {
+                        if (userController.deleteUser(currentUser.getUserId())) {
+                            currentUser = null;
+                            selectedProfile = null;
+                            selectedGame = null;
+
+                            mainWindow.changeWindowScreen("logIn");
+                        } else {
+                            JOptionPane.showMessageDialog(
+                                mainWindow, "Could not delete account.");
+                        }
+                    }
+                    break;
+                }
+
+                default:
+                    break;
+            }
+        }
+
+        // Display games based on search and selected filter
+        private void showGameResults() {
+            String filter = mainWindow.getGameRecordFilter();
+            String search = mainWindow.getSearchField();
+
+            ArrayList<Game> games;
+
+            switch (filter) {
+                case "Publisher":
+                    games = gameController.filterGames(
+                        null, null, search, null, false);
+                    break;
+
+                case "Genre":
+                    games = gameController.filterGames(
+                        null, search, null, null, false);
+                    break;
+
+                case "Archived":
+                    games = gameController.filterGames(
+                        search, null, null, null, true);
+                    break;
+
+                default:
+                    games = gameController.filterGames(
+                        search, null, null, null, false);
+                    break;
+            }
+
+            // Retrieve each average only once
+            HashMap<Integer, Double> averages = new HashMap<>();
+
+            for (Game game : games) {
+                averages.put(
+                    game.getGameId(),
+                    reviewController.getAverageRating(game.getGameId())
+                );
+            }
+
+            // Sort the retrieved games
+            switch (filter) {
+                case "Date Desc":
+                    games.sort(
+                        Comparator.comparing(Game::getReleaseDate).reversed());
+                    break;
+
+                case "Date Asc":
+                    games.sort(Comparator.comparing(Game::getReleaseDate));
+                    break;
+
+                case "Rating Desc":
+                    games.sort(
+                        Comparator.comparingDouble(
+                            (Game g) -> averages.get(g.getGameId())
+                        ).reversed()
+                    );
+                    break;
+
+                case "Rating Asc":
+                    games.sort(
+                        Comparator.comparingDouble(
+                            (Game g) -> averages.get(g.getGameId())
+                        )
+                    );
+                    break;
+
                 default:
                     break;
             }
 
+            mainWindow.clearGameResults();
 
+            for (Game game : games) {
+                mainWindow.addGameRecord(
+                    game.getGameTitle(),
+                    game.getPublisher(),
+                    game.getReleaseDate().toString(),
+                    averages.get(game.getGameId()).floatValue(),
+                    game.getGameId()
+                );
+            }
         }
 
-        private void showGameResults(){
-                ArrayList<Game> gameResponses;
-                switch (MainWindow.getGameRecordFilter()){
-                    case "Title" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, null);
-                        for(Game game: gameResponses){
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(), game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-                    case "Publisher" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(null, null, MainWindow.getSearchField(), null, null);
-                        for(Game game: gameResponses){
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(), game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-                    case "Rating Desc" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, null);
+        // Display users and sort by date joined
+        private void showUserResults() {
+            ArrayList<User> users = userController.filterUsers(
+                mainWindow.getSearchField());
 
-                        // Sort gameResponses directly from highest rating to lowest
-                        gameResponses.sort(
-                            Comparator.comparingDouble((Game game) -> reviewController.getAverageRating(game.getGameId()))
-                                      .reversed()
-                        );
+            String filter = mainWindow.getUserRecordFilter();
 
-                        for (Game game : gameResponses) {
-                            MainWindow.addGameRecord(
-                                game.getGameTitle(),
-                                game.getReleaseDate().toString(),
-                                game.getPublisher(),
-                                (float) reviewController.getAverageRating(game.getGameId()),
-                                game.getGameId()
-                            );
-                        }
-                    }
-
-                    case "Date Desc" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, null);
-
-                        gameResponses.sort(Comparator.comparing(Game::getReleaseDate).reversed());
-
-                        for (Game game : gameResponses) {
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(),game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-
-                    case "Date Asc" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, null);
-
-                        gameResponses.sort(Comparator.comparing(Game::getReleaseDate));
-
-                        for (Game game : gameResponses) {
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(),game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-
-                    case "Rating Asc" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, null);
-
-                        // Sort gameResponses directly from highest rating to lowest
-                        gameResponses.sort(
-                            Comparator.comparingDouble((Game game) -> reviewController.getAverageRating(game.getGameId()))
-                        );
-
-                        for (Game game : gameResponses) {
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(),game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-
-                    case "Genre" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(null, MainWindow.getSearchField(), null, null, null);
-                        for(Game game: gameResponses){
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(), game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-                    case "Archived" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, true);
-                        for(Game game: gameResponses){
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(), game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-                }
+            if ("Date Desc".equals(filter)) {
+                users.sort(
+                    Comparator.comparing(
+                        User::getDateJoined,
+                        Comparator.nullsLast(Comparator.naturalOrder())
+                    ).reversed()
+                );
+            } else if ("Date Asc".equals(filter)) {
+                users.sort(
+                    Comparator.comparing(
+                        User::getDateJoined,
+                        Comparator.nullsLast(Comparator.naturalOrder())
+                    )
+                );
             }
 
-        /*
-        GameReviews - GameResultsFilterChanged
-        None
-        Date Desc
-        Date Asc
-        Rating Desc
-        Rating Asc
-        private void showGameReviewResults(){
-                ArrayList<Game> gameResponses;
-                switch (MainWindow.getGameRecordFilter()){
-                    case "None" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, null);
-                        for(Game game: gameResponses){
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(), game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-                    case "Publisher" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(null, null, MainWindow.getSearchField(), null, null);
-                        for(Game game: gameResponses){
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(), game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-                    case "Rating Desc" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, null);
+            mainWindow.clearUserResults();
 
-                        // Sort gameResponses directly from highest rating to lowest
-                        gameResponses.sort(
-                            Comparator.comparingDouble((Game game) -> reviewController.getAverageRating(game.getGameId()))
-                                      .reversed()
-                        );
+            for (User user : users) {
+                String date = user.getDateJoined() == null
+                    ? "Unknown"
+                    : user.getDateJoined().toString();
 
-                        for (Game game : gameResponses) {
-                            MainWindow.addGameRecord(
-                                game.getGameTitle(),
-                                game.getReleaseDate().toString(),
-                                game.getPublisher(),
-                                (float) reviewController.getAverageRating(game.getGameId()),
-                                game.getGameId()
-                            );
-                        }
-                    }
+                mainWindow.addUserRecord(
+                    user.getUsername(),
+                    date,
+                    user.getUserId()
+                );
+            }
+        }
 
-                    case "Date Desc" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, null);
-
-                        gameResponses.sort(Comparator.comparing(Game::getReleaseDate).reversed());
-
-                        for (Game game : gameResponses) {
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(),game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-
-                    case "Date Asc" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, null);
-
-                        gameResponses.sort(Comparator.comparing(Game::getReleaseDate));
-
-                        for (Game game : gameResponses) {
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(),game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-
-                    case "Rating Asc" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, null);
-
-                        // Sort gameResponses directly from highest rating to lowest
-                        gameResponses.sort(
-                            Comparator.comparingDouble((Game game) -> reviewController.getAverageRating(game.getGameId()))
-                        );
-
-                        for (Game game : gameResponses) {
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(),game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-
-                    case "Genre" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(null, MainWindow.getSearchField(), null, null, null);
-                        for(Game game: gameResponses){
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(), game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-                    case "Archived" -> {
-                        MainWindow.clearGameResults();
-                        gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, true);
-                        for(Game game: gameResponses){
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(), game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
-                        }
-                    }
-                }
+        // Display selected game's details
+        private void showGameDetails() {
+            if (selectedGame == null) {
+                return;
             }
 
-        */
+            mainWindow.setGameText(
+                selectedGame.getGameTitle(),
+                selectedGame.getPublisher(),
+                selectedGame.getReleaseDate().toString(),
+                selectedGame.getDescription(),
+                selectedGame.getGenre(),
+                (float) reviewController.getAverageRating(selectedGame.getGameId())
+            );
+
+            mainWindow.setGameActionsEnabled(!selectedGame.isArchived());
+
+            showGameReviewResults();
+            mainWindow.changePanelScreen("game");
+        }
+
+        // Display and sort reviews for the selected game
+        private void showGameReviewResults() {
+            if (selectedGame == null) {
+                return;
+            }
+
+            ArrayList<ReviewDB.ReviewDetails> reviews =
+                reviewController.getReviewDetailsByGameId(
+                    selectedGame.getGameId());
+
+            String filter = mainWindow.getGameReviewsFilter();
+
+            switch (filter) {
+                case "Date Desc":
+                    reviews.sort(
+                        Comparator.comparing(
+                            (ReviewDB.ReviewDetails d) ->
+                                d.getReview().getDatePosted()
+                        ).reversed()
+                    );
+                    break;
+
+                case "Date Asc":
+                    reviews.sort(
+                        Comparator.comparing(
+                            d -> d.getReview().getDatePosted()
+                        )
+                    );
+                    break;
+
+                case "Rating Desc":
+                    reviews.sort(
+                        Comparator.comparingDouble(
+                            (ReviewDB.ReviewDetails d) ->
+                                d.getReview().getRating()
+                        ).reversed()
+                    );
+                    break;
+
+                case "Rating Asc":
+                    reviews.sort(
+                        Comparator.comparingDouble(
+                            d -> d.getReview().getRating()
+                        )
+                    );
+                    break;
+
+                default:
+                    break;
+            }
+
+            mainWindow.clearReviewRecords();
+
+            for (ReviewDB.ReviewDetails d : reviews) {
+                Review r = d.getReview();
+
+                mainWindow.addGameReviewRecord(
+                    d.getUsername(),
+                    r.getReviewText(),
+                    r.getDatePosted().toString(),
+                    (float) r.getRating()
+                );
+            }
+        }
+
+        // Open the selected user's profile
+        private void showProfile() {
+            if (selectedProfile == null) {
+                JOptionPane.showMessageDialog(
+                    mainWindow, "User not found.");
+                return;
+            }
+
+            String name = "Deleted".equals(selectedProfile.getAccountStatus())
+                ? "Deleted"
+                : selectedProfile.getUsername();
+
+            String date = selectedProfile.getDateJoined() == null
+                ? "Unknown"
+                : selectedProfile.getDateJoined().toString();
+
+            mainWindow.setProfileText(name, date);
+
+            boolean ownActiveProfile =
+                currentUser != null &&
+                currentUser.getUserId() == selectedProfile.getUserId() &&
+                "Active".equals(selectedProfile.getAccountStatus());
+
+            mainWindow.setDeleteAccountVisible(ownActiveProfile);
+
+            showProfileReviewResults();
+            mainWindow.changePanelScreen("profile");
+        }
+
+        // Display and sort the selected user's review history
+        private void showProfileReviewResults() {
+            if (selectedProfile == null) {
+                return;
+            }
+
+            ArrayList<ReviewDB.ReviewDetails> reviews =
+                reviewController.getReviewDetailsByUserId(
+                    selectedProfile.getUserId());
+
+            String filter = mainWindow.getProfileReviewsFilter();
+
+            if ("Date Desc".equals(filter)) {
+                reviews.sort(
+                    Comparator.comparing(
+                        (ReviewDB.ReviewDetails d) ->
+                            d.getReview().getDatePosted()
+                    ).reversed()
+                );
+            } else if ("Date Asc".equals(filter)) {
+                reviews.sort(
+                    Comparator.comparing(
+                        d -> d.getReview().getDatePosted()
+                    )
+                );
+            }
+
+            mainWindow.clearProfileReviewResults();
+
+            for (ReviewDB.ReviewDetails d : reviews) {
+                Review r = d.getReview();
+
+                mainWindow.addProfileReviewRecord(
+                    d.getGameTitle(),
+                    r.getReviewText(),
+                    r.getDatePosted().toString(),
+                    (float) r.getRating()
+                );
+            }
+        }
     }
 }

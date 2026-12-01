@@ -14,14 +14,18 @@ public class GameController {
 
     // call this function for the add game event
     public boolean addGame(Game game) {
-        validateGame(game);
+        if (!validateGame(game)) {
+            return false;
+        }
         game.setArchived(false);
         return gameDB.addGame(game);
     }
 
     // call this function for the edit/update game event
     public boolean updateGame(Game game) {
-        validateGame(game);
+        if (!validateGame(game)) {
+            return false;
+        }
 
         if (game.getGameId() <= 0) {
             System.out.println("Invalid game ID");
@@ -61,31 +65,33 @@ public class GameController {
         return gameDB.filterGames(title, genre, publisher, releaseDate, archived);
     }
 
-    private void validateGame(Game game) {
+    private boolean validateGame(Game game) {
         if (game == null) {
             System.out.println("Game cannot be empty");
-            return;
+            return false;
         }
 
         if (game.getGameTitle() == null || game.getGameTitle().isBlank()) {
             System.out.println("Game title cannot be empty");
-            return;
+            return false;
         }
 
         if (game.getGenre() == null || game.getGenre().isBlank()) {
             System.out.println("Game genre cannot be empty");
-            return;
+            return false;
         }
 
         if (game.getPublisher() == null || game.getPublisher().isBlank()) {
             System.out.println("Publisher cannot be empty.");
-            return;
+            return false;
         }
 
         if (game.getReleaseDate() == null) {
             System.out.println("Release date cannot be empty.");
-            return;
+            return false;
         }
+
+        return true;
     }
 
     // EXTRA FUNCTIONS FOR FRONT-END DETAILS

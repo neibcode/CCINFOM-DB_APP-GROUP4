@@ -13,9 +13,16 @@ public class UserController {
 
     // call this function for registration after user inputs details in form panel
     public boolean registerUser(String username, String password) {
-        validateUser(username, password);
+        if (!validateUser(username, password)) {
+            return false;
+        }
 
         username = username.trim(); // remove whitespace
+
+        if (userDB.getUserByUsername(username) != null) {
+            System.out.println("Username is already taken");
+            return false;
+        }
 
         if (userDB.getUserByUsername(username) != null) {
             System.out.println("Username is already taken");
@@ -27,9 +34,11 @@ public class UserController {
 
     // call this function for login after user inputs details in form panel
     public User login(String username, String password) {
-        validateUser(username, password);
+        if (!validateUser(username, password)) {
+            return null;
+        }
 
-        return userDB.login(username, password);
+        return userDB.login(username.trim(), password);
     }
 
     // call this function for updating password after user inputs details in form panel
@@ -93,15 +102,17 @@ public class UserController {
     }
 
     // validate user details (username, password)
-    private void validateUser(String username, String password) {
+    private boolean validateUser(String username, String password) {
         if (username == null || username.isBlank()) {
             System.out.println("Username is required.");
-            return;
+            return false;
         }
 
         if (password == null || password.isBlank()) {
             System.out.println("Password is required.");
-            return;
+            return false;
         }
+
+        return true;
     }
 }

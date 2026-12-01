@@ -18,21 +18,28 @@ public class UserDB {
 
         try {
             connection = DriverManager.getConnection(URL);
-            try
-            {
-                Statement stmt = connection.createStatement();
-                stmt.execute("PRAGMA foreign_keys = ON"); // this lets sqlite reject the use of nonexistent foreign keys
 
-            } catch (SQLException e)
-            {
-                connection.close();
-                throw e;
+            try (Statement stmt = connection.createStatement()) {
+                stmt.execute("PRAGMA foreign_keys = ON");
             }
-        } catch (SQLException e) {
-            System.out.println("Something has gone terribly wrong");
-        }
 
-        return connection;
+            return connection;
+
+        } catch (SQLException e) {
+            System.out.println("Database connection failed.");
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+
+            if (connection != null) {
+                try {
+                    connection.close();
+                } catch (SQLException closeError) {
+                    closeError.printStackTrace();
+                }
+            }
+
+            return null;
+        }
     }
 
     // create user to db

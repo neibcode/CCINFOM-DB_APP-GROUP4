@@ -85,7 +85,7 @@ public class ReviewController {
     public ArrayList<Review> getReviewsByGameId(int gameId) {
         if (gameId <= 0) {
             System.out.println("Invalid game ID.");
-            return null;
+            return new ArrayList<>();
         }
 
         return reviewDB.getReviewsByGameId(gameId);
@@ -95,7 +95,7 @@ public class ReviewController {
     public ArrayList<Review> getReviewsByUserId(int userId) {
         if (userId <= 0) {
             System.out.println("Invalid user ID.");
-            return null;
+            return new ArrayList<>();
         }
 
         return reviewDB.getReviewsByUserId(userId);
@@ -108,7 +108,9 @@ public class ReviewController {
 
     // Filter and sort reviews
     public ArrayList<Review> filterReviews(String gameTitle, String reviewer, Double rating, LocalDate datePosted, String sortBy, boolean ascending) {
-        validateFilters(rating, sortBy);
+        if (!validateFilters(rating, sortBy)) {
+            return new ArrayList<>();
+        }
 
         return reviewDB.filterReviews(gameTitle, reviewer, rating, datePosted, sortBy, ascending);
     }
@@ -136,16 +138,21 @@ public class ReviewController {
     }
 
     // Validate the review filter parameters
-    private void validateFilters(Double rating, String sortBy) {
-        if (rating != null && (!Double.isFinite(rating) || rating < 1 || rating > 5)) {
+    private boolean validateFilters(Double rating, String sortBy) {
+        if (rating != null &&
+                (!Double.isFinite(rating) || rating < 1 || rating > 5)) {
             System.out.println("Rating must be between 1 and 5.");
-            return;
+            return false;
         }
 
-        if (sortBy != null && !sortBy.equals("rating") && !sortBy.equals("date_posted")) {
+        if (sortBy != null &&
+                !sortBy.equals("rating") &&
+                !sortBy.equals("date_posted")) {
             System.out.println("Sort by rating or date_posted only.");
-            return;
+            return false;
         }
+
+        return true;
     }
 
     // EXTRA FUNCTIONS FOR FRONT-END DETAILS

@@ -19,6 +19,10 @@ public class MainWindow extends javax.swing.JFrame {
      */
     public MainWindow() {
         initComponents();
+
+        GameResultsFilter1.setActionCommand("GameReviewsFilterChanged");
+        ProfileReviewsFilter.setActionCommand("ProfileReviewsFilterChanged");
+        deleteAccountButton.setActionCommand("Delete Account");
     }
 
     /**
@@ -903,6 +907,13 @@ public class MainWindow extends javax.swing.JFrame {
     public String getGameRecordFilter(){
         return GameResultsFilter.getSelectedItem().toString();
     }
+    public String getGameReviewsFilter() {
+        return GameResultsFilter1.getSelectedItem().toString();
+    }
+
+    public String getProfileReviewsFilter() {
+        return ProfileReviewsFilter.getSelectedItem().toString();
+    }
     
     public void clearGameResults(){
         GameResult.removeAll();
@@ -990,5 +1001,14 @@ public class MainWindow extends javax.swing.JFrame {
         
         ProfileReviewResult.revalidate();
         ProfileReviewResult.repaint();
+    }
+
+    public void setDeleteAccountVisible(boolean visible) {
+        deleteAccountButton.setVisible(visible);
+    }
+
+    public void setGameActionsEnabled(boolean enabled) {
+        archiveButton.setEnabled(enabled);
+        addReviewButton.setEnabled(enabled);
     }
 }
