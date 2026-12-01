@@ -24,11 +24,6 @@ public class UserController {
             return false;
         }
 
-        if (userDB.getUserByUsername(username) != null) {
-            System.out.println("Username is already taken");
-            return false;
-        }
-
         return userDB.addUser(username, password);
     }
 

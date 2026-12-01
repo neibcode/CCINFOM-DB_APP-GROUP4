@@ -964,7 +964,7 @@ public class MainWindow extends javax.swing.JFrame {
     //User Record Functions
     public void addUserRecord(String name, String date, int userId){
         UserRecordPanel newUserRecord = new UserRecordPanel(name, date, listener, userId);
-        UserResult.add(newUserRecord, userId);
+        UserResult.add(newUserRecord);
         
         UserResult.repaint();
         UserResult.revalidate();

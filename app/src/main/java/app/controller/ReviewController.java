@@ -132,7 +132,9 @@ public class ReviewController {
 
     // Filter and sort reviews with usernames and game titles
     public ArrayList<ReviewDB.ReviewDetails> filterReviewDetails(String gameTitle, String reviewer, Double rating, LocalDate datePosted, String sortBy, boolean ascending) {
-        validateFilters(rating, sortBy);
+        if (!validateFilters(rating, sortBy)) {
+            return new ArrayList<>();
+        }
 
         return reviewDB.filterReviewDetails(gameTitle, reviewer, rating, datePosted, sortBy, ascending);
     }
