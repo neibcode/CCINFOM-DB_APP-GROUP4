@@ -32,12 +32,11 @@ public class SampleController2 {
     private ReviewController reviewController;
     private ReportController reportController;
     private UserController userController;
-    private User currentUser;
     private DatePopUp newDatePopUp = new DatePopUp(gui, true);
 
+    private User currentUser;
     private Game selectedGame;
     private User selectedProfile;   //this isnt the current Logged In User, this is for the results
-    private User currentLoggedInUser;
 
     public static void main(String[] args){
         new SampleController2();
@@ -230,8 +229,8 @@ public class SampleController2 {
                     break;
                 case "submitReview":    
                     System.out.println("Submitted review.");
-                    reviewController.addReview(currentLoggedInUser, selectedGame.getGameId(), Double.parseDouble(newReviewPopup.getRating()), newReviewPopup.getReview());
-                    MainWindow.addGameReviewRecord(currentLoggedInUser.getUsername(), newReviewPopup.getReview(), LocalDate.now().toString(), Float.parseFloat(newReviewPopup.getRating()));
+                    reviewController.addReview(currentUser, selectedGame.getGameId(), Double.parseDouble(newReviewPopup.getRating()), newReviewPopup.getReview());
+                    MainWindow.addGameReviewRecord(currentUser.getUsername(), newReviewPopup.getReview(), LocalDate.now().toString(), Float.parseFloat(newReviewPopup.getRating()));
                     newReviewPopup.setVisible(false);
                     newReviewPopup.resetInput();
                     break;
@@ -256,7 +255,7 @@ public class SampleController2 {
                         MainWindow.clearGameResults();
                         gameResponses = gameController.filterGames(MainWindow.getSearchField(), null, null, null, null);
                         for(Game game: gameResponses){
-                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(), game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()));
+                            MainWindow.addGameRecord(game.getGameTitle(), game.getReleaseDate().toString(), game.getPublisher(), (float) reviewController.getAverageRating(game.getGameId()), game.getGameId());
                         }
                     }
                     case "Publisher" -> {
