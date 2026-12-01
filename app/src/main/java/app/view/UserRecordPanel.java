@@ -13,10 +13,10 @@ public class UserRecordPanel extends javax.swing.JPanel {
     /**
      * Creates new form GameRecordPanel
      */
-    public UserRecordPanel(String name, String date, java.awt.event.ActionListener listener) {
+    public UserRecordPanel(String name, String date, java.awt.event.ActionListener listener, int userId) {
         initComponents();
         Username.setText(name);
-        Open.setActionCommand(name);
+        Open.setActionCommand("user:" + userId);
         Open.addActionListener(listener);
         UserDateJoined.setText(date);
     }

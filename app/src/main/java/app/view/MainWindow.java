@@ -65,8 +65,8 @@ public class MainWindow extends javax.swing.JFrame {
         ProfileReviewsPanel = new javax.swing.JPanel();
         ProfileReviewsResultPanel = new javax.swing.JScrollPane();
         ProfileReviewResult = new javax.swing.JPanel();
-        UserResultsFilterPanel1 = new javax.swing.JPanel();
-        UserResultsFilter1 = new javax.swing.JComboBox<>();
+        ProfileReviewsFilterPanel1 = new javax.swing.JPanel();
+        ProfileReviewsFilter = new javax.swing.JComboBox<>();
         UserResultsFilterLabel1 = new javax.swing.JLabel();
         UserResultsScreen = new javax.swing.JPanel();
         UserResultsPanel = new javax.swing.JScrollPane();
@@ -311,7 +311,7 @@ public class MainWindow extends javax.swing.JFrame {
 
         GameResultsFilterPanel.setBackground(new java.awt.Color(204, 204, 204));
 
-        GameResultsFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "\"None\"", "\"Publisher Desc\"", "\"Publisher Asc\"", "\"Date Desc\"", "\"Date Asc\"", "\"Rating Desc\"", "\"Rating Asc\"", "\"Genre Desc\"", "\"Genre Asc\"", "\"Archive Desc\"", "\"Archive Asc\"" }));
+        GameResultsFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Title", "Publisher", "Date Desc", "Date Asc", "Rating Desc", "Rating Asc", "Genre", "Archived" }));
         GameResultsFilter.setActionCommand("GameResultsFilterChanged");
         GameResultsFilter.addActionListener(this::GameResultsFilterActionPerformed);
 
@@ -416,30 +416,30 @@ public class MainWindow extends javax.swing.JFrame {
         ProfileReviewResult.setLayout(new java.awt.GridLayout(0, 1, 0, 1));
         ProfileReviewsResultPanel.setViewportView(ProfileReviewResult);
 
-        UserResultsFilterPanel1.setBackground(new java.awt.Color(204, 204, 204));
+        ProfileReviewsFilterPanel1.setBackground(new java.awt.Color(204, 204, 204));
 
-        UserResultsFilter1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "None", "Game Desc", "Game Asc", "Date Desc", "Date Asc", "Rating Desc", "Rating Asc" }));
-        UserResultsFilter1.setActionCommand("UserResultsFilterChanged");
+        ProfileReviewsFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "None", "Date Desc", "Date Asc" }));
+        ProfileReviewsFilter.setActionCommand("UserResultsFilterChanged");
 
         UserResultsFilterLabel1.setText("Filter");
 
-        javax.swing.GroupLayout UserResultsFilterPanel1Layout = new javax.swing.GroupLayout(UserResultsFilterPanel1);
-        UserResultsFilterPanel1.setLayout(UserResultsFilterPanel1Layout);
-        UserResultsFilterPanel1Layout.setHorizontalGroup(
-            UserResultsFilterPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, UserResultsFilterPanel1Layout.createSequentialGroup()
+        javax.swing.GroupLayout ProfileReviewsFilterPanel1Layout = new javax.swing.GroupLayout(ProfileReviewsFilterPanel1);
+        ProfileReviewsFilterPanel1.setLayout(ProfileReviewsFilterPanel1Layout);
+        ProfileReviewsFilterPanel1Layout.setHorizontalGroup(
+            ProfileReviewsFilterPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ProfileReviewsFilterPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(UserResultsFilterLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(UserResultsFilter1, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(ProfileReviewsFilter, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
-        UserResultsFilterPanel1Layout.setVerticalGroup(
-            UserResultsFilterPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(UserResultsFilterPanel1Layout.createSequentialGroup()
+        ProfileReviewsFilterPanel1Layout.setVerticalGroup(
+            ProfileReviewsFilterPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(ProfileReviewsFilterPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(UserResultsFilterPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(UserResultsFilter1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(ProfileReviewsFilterPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ProfileReviewsFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(UserResultsFilterLabel1))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -451,7 +451,7 @@ public class MainWindow extends javax.swing.JFrame {
             .addGroup(ProfileReviewsPanelLayout.createSequentialGroup()
                 .addGap(0, 0, 0)
                 .addGroup(ProfileReviewsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(UserResultsFilterPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(ProfileReviewsFilterPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(ProfileReviewsResultPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -459,7 +459,7 @@ public class MainWindow extends javax.swing.JFrame {
             ProfileReviewsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(ProfileReviewsPanelLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
-                .addComponent(UserResultsFilterPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(ProfileReviewsFilterPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(ProfileReviewsResultPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -639,7 +639,7 @@ public class MainWindow extends javax.swing.JFrame {
 
         GameReviewsFilterPanel.setBackground(new java.awt.Color(204, 204, 204));
 
-        GameResultsFilter1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "None", "Publisher Desc", "Publisher Asc", "Date Desc", "Date Asc", "Rating Desc", "Rating Asc" }));
+        GameResultsFilter1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "None", "Date Desc", "Date Asc", "Rating Desc", "Rating Asc" }));
         GameResultsFilter1.setActionCommand("GameResultsFilterChanged");
 
         GameResultsFilterLabel1.setText("Filter");
@@ -798,6 +798,8 @@ public class MainWindow extends javax.swing.JFrame {
     private javax.swing.JLabel ProfileDateJoined;
     private javax.swing.JPanel ProfilePanel;
     private javax.swing.JPanel ProfileReviewResult;
+    private javax.swing.JComboBox<String> ProfileReviewsFilter;
+    private javax.swing.JPanel ProfileReviewsFilterPanel1;
     private javax.swing.JPanel ProfileReviewsPanel;
     private javax.swing.JScrollPane ProfileReviewsResultPanel;
     private javax.swing.JPanel ProfileScreen;
@@ -808,11 +810,9 @@ public class MainWindow extends javax.swing.JFrame {
     private javax.swing.JPanel SearchPanel;
     private javax.swing.JPanel UserResult;
     private javax.swing.JComboBox<String> UserResultsFilter;
-    private javax.swing.JComboBox<String> UserResultsFilter1;
     private javax.swing.JLabel UserResultsFilterLabel;
     private javax.swing.JLabel UserResultsFilterLabel1;
     private javax.swing.JPanel UserResultsFilterPanel;
-    private javax.swing.JPanel UserResultsFilterPanel1;
     private javax.swing.JScrollPane UserResultsPanel;
     private javax.swing.JPanel UserResultsScreen;
     private javax.swing.JButton addGameButton;
@@ -854,7 +854,8 @@ public class MainWindow extends javax.swing.JFrame {
         
         GameResultsFilter.addActionListener(listener);
         UserResultsFilter.addActionListener(listener);
-        
+        ProfileReviewsFilter.addActionListener(listener);
+        GameResultsFilter1.addActionListener(listener);
         
         this.listener = listener;
     }
@@ -889,8 +890,8 @@ public class MainWindow extends javax.swing.JFrame {
     }
     
     //Game Record Functions
-    public void addGameRecord(String name, String publisher, String date, float average){
-        GameRecordPanel newGameRecord = new GameRecordPanel(name, publisher, date, average, listener);
+    public void addGameRecord(String name, String publisher, String date, float average, int gameId){
+        GameRecordPanel newGameRecord = new GameRecordPanel(name, publisher, date, average, listener, gameId);
         GameResult.add(newGameRecord);
         
         GameResult.revalidate();
@@ -933,8 +934,8 @@ public class MainWindow extends javax.swing.JFrame {
     }
     
     //Record Functions
-    public void addRecordRecord(String name, String publisher, String date, float average){
-        GameRecordPanel newGameRecord = new GameRecordPanel(name, publisher, date, average, listener);
+    public void addRecordRecord(String name, String publisher, String date, float average, int gameId){
+        GameRecordPanel newGameRecord = new GameRecordPanel(name, publisher, date, average, listener, gameId);
         RecordResults.add(newGameRecord);
         
         RecordResults.revalidate();
@@ -948,9 +949,9 @@ public class MainWindow extends javax.swing.JFrame {
     }
     
     //User Record Functions
-    public void addUserRecord(String name, String date){
-        UserRecordPanel newUserRecord = new UserRecordPanel(name, date, listener);
-        UserResult.add(newUserRecord);
+    public void addUserRecord(String name, String date, int userId){
+        UserRecordPanel newUserRecord = new UserRecordPanel(name, date, listener, userId);
+        UserResult.add(newUserRecord, userId);
         
         UserResult.repaint();
         UserResult.revalidate();
@@ -967,8 +968,8 @@ public class MainWindow extends javax.swing.JFrame {
     }
     
     //Profile Record functions
-    public void addProfileReviewRecord(String name, String publisher, String date, float average){
-        ReviewRecordPanel newUserRecord = new ReviewRecordPanel(name, publisher, date, average);
+    public void addProfileReviewRecord(String name, String description, String date, float average){
+        ReviewRecordPanel newUserRecord = new ReviewRecordPanel(name, description, date, average);
         ProfileReviewResult.add(newUserRecord);
         
         ProfileReviewResult.revalidate();
