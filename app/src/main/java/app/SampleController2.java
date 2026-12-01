@@ -23,6 +23,7 @@ public class SampleController2 {
     private GameController gameController;
     private ReviewController reviewController;
     private ReportController reportController;
+    private UserController userController;
     
     public static void main(String[] args){
         new SampleController2();
@@ -48,6 +49,7 @@ public class SampleController2 {
         gameController = new GameController();
         reviewController = new ReviewController();
         reportController = new ReportController();
+        userController = new UserController();
         /*
         MainWindow.addGameRecord("Streetfighter", "Capcom", "Jan 9", 4.5f);
         MainWindow.addUserRecord("JustinWongg", "Oct 9");
@@ -65,12 +67,26 @@ public class SampleController2 {
         public void actionPerformed(ActionEvent e){
             switch (e.getActionCommand()) {
                 case "LOGIN":
-                    System.out.println("Logged in\nUsername: " + MainWindow.getUsername() + "\nPassword: " + MainWindow.getPassword());
-                    MainWindow.changeWindowScreen("home");
+                    System.out.println(MainWindow.getPassword());
+                    User loggedInUser = userController.login(MainWindow.getUsername(), MainWindow.getPassword());
+
+                    if (loggedInUser == null) {
+                        System.out.println("Invalid username/password");
+                    }
+                    else {
+                        System.out.println("Logged in\nUsername: " + MainWindow.getUsername() + "\nPassword: " + MainWindow.getPassword());
+                        MainWindow.changeWindowScreen("home");
+                    }
+
                     break;
                 case "SIGNUP":
-                    System.out.println("Signed up\nUsername: " + MainWindow.getUsername() + "\nPassword: " + MainWindow.getPassword());
-                    MainWindow.changeWindowScreen("home");
+                    boolean success = userController.registerUser(MainWindow.getUsername(), MainWindow.getPassword());
+                    if (success) {
+                        System.out.println("Signed up\nUsername: " + MainWindow.getUsername() + "\nPassword: " + MainWindow.getPassword());
+                    }
+                    else {
+                        System.out.println("Invalid username!");
+                    }
                     break;
                 case "search":
                     String searchFilter = MainWindow.getSearchFilter();
