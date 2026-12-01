@@ -578,7 +578,7 @@
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="UserResultsFilterPanel1" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="ProfileReviewsFilterPanel1" alignment="0" max="32767" attributes="0"/>
                                   <Component id="ProfileReviewsResultPanel" alignment="0" pref="600" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace max="32767" attributes="0"/>
@@ -589,7 +589,7 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-                              <Component id="UserResultsFilterPanel1" min="-2" max="-2" attributes="0"/>
+                              <Component id="ProfileReviewsFilterPanel1" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
                               <Component id="ProfileReviewsResultPanel" min="-2" pref="400" max="-2" attributes="0"/>
                               <EmptySpace max="32767" attributes="0"/>
@@ -628,7 +628,7 @@
                         </Container>
                       </SubComponents>
                     </Container>
-                    <Container class="javax.swing.JPanel" name="UserResultsFilterPanel1">
+                    <Container class="javax.swing.JPanel" name="ProfileReviewsFilterPanel1">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="cc" green="cc" red="cc" type="rgb"/>
@@ -642,7 +642,7 @@
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="UserResultsFilterLabel1" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
-                                  <Component id="UserResultsFilter1" min="-2" pref="118" max="-2" attributes="0"/>
+                                  <Component id="ProfileReviewsFilter" min="-2" pref="118" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                               </Group>
                           </Group>
@@ -652,7 +652,7 @@
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="UserResultsFilter1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="ProfileReviewsFilter" alignment="3" min="-2" max="-2" attributes="0"/>
                                       <Component id="UserResultsFilterLabel1" alignment="3" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="32767" attributes="0"/>
@@ -661,17 +661,13 @@
                         </DimensionLayout>
                       </Layout>
                       <SubComponents>
-                        <Component class="javax.swing.JComboBox" name="UserResultsFilter1">
+                        <Component class="javax.swing.JComboBox" name="ProfileReviewsFilter">
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                              <StringArray count="7">
+                              <StringArray count="3">
                                 <StringItem index="0" value="None"/>
-                                <StringItem index="1" value="Game Desc"/>
-                                <StringItem index="2" value="Game Asc"/>
-                                <StringItem index="3" value="Date Desc"/>
-                                <StringItem index="4" value="Date Asc"/>
-                                <StringItem index="5" value="Rating Desc"/>
-                                <StringItem index="6" value="Rating Asc"/>
+                                <StringItem index="1" value="Date Desc"/>
+                                <StringItem index="2" value="Date Asc"/>
                               </StringArray>
                             </Property>
                             <Property name="actionCommand" type="java.lang.String" value="UserResultsFilterChanged"/>
@@ -1083,14 +1079,12 @@
                         <Component class="javax.swing.JComboBox" name="GameResultsFilter1">
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                              <StringArray count="7">
+                              <StringArray count="5">
                                 <StringItem index="0" value="None"/>
-                                <StringItem index="1" value="Publisher Desc"/>
-                                <StringItem index="2" value="Publisher Asc"/>
-                                <StringItem index="3" value="Date Desc"/>
-                                <StringItem index="4" value="Date Asc"/>
-                                <StringItem index="5" value="Rating Desc"/>
-                                <StringItem index="6" value="Rating Asc"/>
+                                <StringItem index="1" value="Date Desc"/>
+                                <StringItem index="2" value="Date Asc"/>
+                                <StringItem index="3" value="Rating Desc"/>
+                                <StringItem index="4" value="Rating Asc"/>
                               </StringArray>
                             </Property>
                             <Property name="actionCommand" type="java.lang.String" value="GameResultsFilterChanged"/>
