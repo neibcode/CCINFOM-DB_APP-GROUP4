@@ -1,5 +1,6 @@
 package app;
 
+import app.database.ReviewDB;
 import app.view.CreateReviewPopup;
 import app.view.CreateGamePopup;
 import app.view.WelcomeScreen;
@@ -24,6 +25,7 @@ public class SampleController2 {
     private ReviewController reviewController;
     private ReportController reportController;
     private UserController userController;
+    private User currentUser;
     
     public static void main(String[] args){
         new SampleController2();
@@ -50,6 +52,8 @@ public class SampleController2 {
         reviewController = new ReviewController();
         reportController = new ReportController();
         userController = new UserController();
+
+        currentUser = null;
         /*
         MainWindow.addGameRecord("Streetfighter", "Capcom", "Jan 9", 4.5f);
         MainWindow.addUserRecord("JustinWongg", "Oct 9");
@@ -74,6 +78,7 @@ public class SampleController2 {
                         System.out.println("Invalid username/password");
                     }
                     else {
+                        currentUser = loggedInUser;
                         System.out.println("Logged in\nUsername: " + MainWindow.getUsername() + "\nPassword: " + MainWindow.getPassword());
                         MainWindow.changeWindowScreen("home");
                     }
@@ -110,6 +115,7 @@ public class SampleController2 {
                     break;
                 case "UserResultsFilterChanged":
                     System.out.println(MainWindow.getUserRecordFilter());
+
                     break;
                 case "records":
                     System.out.println("Records");
@@ -118,16 +124,15 @@ public class SampleController2 {
                 case "profile":
                     System.out.println("Profile");
                     MainWindow.changePanelScreen("profile");
-                    break;
-                case "Streetfighter":
-                    System.out.println("Opened Streetfighter");
-                    MainWindow.changePanelScreen("game");
-                    MainWindow.setGameText("Streetfighter", "Capcom", "Jan 9", "Cool", "Fighting", 4.5f);
-                    break;
-                case "JustinWongg":
-                    System.out.println("Opened JustinWongg");
-                    MainWindow.changePanelScreen("profile");
-                    MainWindow.setProfileText("JustinWongg", "Jan 20, 2020");
+                    MainWindow.setProfileText(currentUser.getUsername(), currentUser.getDateJoined().toString());
+
+                    ArrayList<Review> reviews = reviewController.getReviewsByUserId(currentUser.getUserId());
+
+                    for (Review review : reviews)
+                    {
+                        Game gameDetail = gameController.getGameById(review.getGameId());
+                        MainWindow.addProfileReviewRecord(gameDetail.getGameTitle(), gameDetail.getPublisher(), review.getDatePosted().toString(), (float) review.getRating());
+                    }
                     break;
                     
                 case "archive":
@@ -173,9 +178,9 @@ public class SampleController2 {
                     
                 // delete account
                 case "Delete Account":
+                    userController.deleteUser(currentUser.getUserId());
                     System.out.println("Delete account.");
                     System.exit(0);
-                    
                 default:
                     break;
             }
