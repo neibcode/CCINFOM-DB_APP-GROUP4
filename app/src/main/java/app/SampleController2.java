@@ -283,10 +283,14 @@ public class SampleController2 {
                     newGamePopup.resetInput();
                     newGamePopup.setVisible(true);
                     break;
-                case "updateAGame":
-                    System.out.println("Update Clicked");
-                    newGamePopup.changeActionCommand("updateGame");
-                    newGamePopup.resetInput();
+
+                case "updateGame":
+                    if (selectedGame == null || selectedGame.isArchived()) {
+                        break;
+                    }
+
+                    newGamePopup.changeActionCommand("submitUpdateGame");
+                    newGamePopup.setGameFields(selectedGame);
                     newGamePopup.setVisible(true);
                     break;
 
@@ -330,10 +334,12 @@ public class SampleController2 {
                     break;
                 }
                     
-                case "updateGame": {
-                    System.out.println("Update Called");
+                case "submitUpdateGame": {
+                    if (selectedGame == null || selectedGame.isArchived()) {
+                        break;
+                    }
                     try {
-                        Game game = new Game(
+                        Game updatedGame = new Game(
                             selectedGame.getGameId(),
                             newGamePopup.getGameTitle(),
                             newGamePopup.getDescription(),
@@ -343,25 +349,31 @@ public class SampleController2 {
                             selectedGame.isArchived()
                         );
 
-                        if (gameController.updateGame(game)) {
+                        if (gameController.updateGame(updatedGame)) {
+                            selectedGame = gameController.getGameById(
+                                updatedGame.getGameId()
+                            );
                             newGamePopup.setVisible(false);
                             newGamePopup.resetInput();
 
                             showGameResults();
                             mainWindow.changePanelScreen("gameResults");
+
+                            JOptionPane.showMessageDialog(
+                                mainWindow, "Game updated successfully."
+                            );
                         } else {
                             JOptionPane.showMessageDialog(
-                                mainWindow,
-                                "Could not update game. Check required fields."
+                                mainWindow, "Could not update game."
                             );
                         }
 
                     } catch (DateTimeParseException ex) {
                         JOptionPane.showMessageDialog(
-                            mainWindow,
-                            "Enter the release date as YYYY-MM-DD."
+                            mainWindow, "Enter the release date as YYYY-MM-DD."
                         );
                     }
+
                     break;
                 }
                 

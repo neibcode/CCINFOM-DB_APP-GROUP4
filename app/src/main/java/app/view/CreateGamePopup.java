@@ -202,6 +202,15 @@ public class CreateGamePopup extends javax.swing.JDialog {
         this.genreTextField.setText("");
         this.descTextField.setText("");
     }
+
+    // to set exising records fields
+    public void setGameFields(Game game) {
+        titleTextField.setText(game.getGameTitle());
+        publisherTextField.setText(game.getPublisher());
+        dateTextField.setText(game.getReleaseDate().toString());
+        genreTextField.setText(game.getGenre());
+        descTextField.setText(game.getDescription());
+    }
     
     public String getGameTitle(){
         return this.titleTextField.getText();
