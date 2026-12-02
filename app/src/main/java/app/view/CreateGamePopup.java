@@ -190,6 +190,11 @@ public class CreateGamePopup extends javax.swing.JDialog {
         
     }
     
+    public void changeActionCommand(String actionCommand){
+        this.submitButton.setActionCommand(actionCommand);
+        System.out.println(this.submitButton.getActionCommand());
+    }
+    
     public void resetInput(){
         this.titleTextField.setText("");
         this.publisherTextField.setText("");
