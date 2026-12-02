@@ -399,6 +399,64 @@ public class SampleController2 {
                     break;
                 }
 
+                case "changePassword": {
+                    // only allow the user to change their own password
+                    if (currentUser == null || selectedProfile == null ||
+                        currentUser.getUserId() != selectedProfile.getUserId() ||
+                        !"Active".equals(currentUser.getAccountStatus())) {
+                        break;
+                    }
+
+                    javax.swing.JPasswordField currentField =
+                        new javax.swing.JPasswordField(18);
+
+                    javax.swing.JPasswordField newField =
+                        new javax.swing.JPasswordField(18);
+
+                    javax.swing.JPanel panel = new javax.swing.JPanel(
+                        new java.awt.GridLayout(0, 1, 0, 5)
+                    );
+
+                    panel.add(new javax.swing.JLabel("Current password:"));
+                    panel.add(currentField);
+                    panel.add(new javax.swing.JLabel("New password:"));
+                    panel.add(newField);
+
+                    int choice = JOptionPane.showConfirmDialog(
+                        mainWindow,
+                        panel,
+                        "Change Password",
+                        JOptionPane.OK_CANCEL_OPTION,
+                        JOptionPane.PLAIN_MESSAGE
+                    );
+
+                    if (choice == JOptionPane.OK_OPTION) {
+                        char[] currentPassword = currentField.getPassword();
+                        char[] newPassword = newField.getPassword();
+
+                        try {
+                            boolean success = userController.updatePassword(
+                                currentUser.getUserId(),
+                                new String(currentPassword),
+                                new String(newPassword)
+                            );
+
+                            JOptionPane.showMessageDialog(
+                                mainWindow,
+                                success
+                                    ? "Password updated successfully."
+                                    : "Password change failed. Check your current password."
+                            );
+
+                        } finally {
+                            java.util.Arrays.fill(currentPassword, '\0');
+                            java.util.Arrays.fill(newPassword, '\0');
+                        }
+                    }
+
+                    break;
+                }
+                
                 default:
                     break;
             }
