@@ -204,7 +204,7 @@ public class SampleController2 {
 
                 case "profile":
                     selectedProfile = currentUser;
-                    mainWindow.setProfileButtonVisiblity(false);
+                    //mainWindow.setProfileButtonVisiblity(false);
                     showProfile();
                     break;
 
@@ -268,7 +268,7 @@ public class SampleController2 {
                         selectedProfile = userController.getUserById(
                             Integer.parseInt(parts[1]));
                         
-                        mainWindow.setProfileButtonVisiblity(false);
+                        //mainWindow.setProfileButtonVisiblity(false);
                         showProfile();
 
                     } catch (NumberFormatException ex) {
