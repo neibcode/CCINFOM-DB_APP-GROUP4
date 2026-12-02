@@ -35,6 +35,7 @@ public class MainWindow extends javax.swing.JFrame {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
+        jButton1 = new javax.swing.JButton();
         logInScreen = new javax.swing.JPanel();
         titlePanel = new javax.swing.JPanel();
         titleLabel = new javax.swing.JLabel();
@@ -68,6 +69,7 @@ public class MainWindow extends javax.swing.JFrame {
         ProfileUsernameLabel = new javax.swing.JLabel();
         ProfileDateJoined = new javax.swing.JLabel();
         deleteAccountButton = new javax.swing.JButton();
+        changePasswordButton = new javax.swing.JButton();
         ProfileReviewsPanel = new javax.swing.JPanel();
         ProfileReviewsResultPanel = new javax.swing.JScrollPane();
         ProfileReviewResult = new javax.swing.JPanel();
@@ -99,6 +101,8 @@ public class MainWindow extends javax.swing.JFrame {
         GameReviewsFilterPanel = new javax.swing.JPanel();
         GameResultsFilter1 = new javax.swing.JComboBox<>();
         GameResultsFilterLabel1 = new javax.swing.JLabel();
+
+        jButton1.setText("jButton1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(900, 600));
@@ -377,16 +381,21 @@ public class MainWindow extends javax.swing.JFrame {
         deleteAccountButton.setText("Delete Account");
         deleteAccountButton.addActionListener(this::deleteAccountButtonActionPerformed);
 
+        changePasswordButton.setText("Change Password");
+        changePasswordButton.setActionCommand("changePassword");
+        changePasswordButton.addActionListener(this::changePasswordButtonActionPerformed);
+
         javax.swing.GroupLayout ProfilePanelLayout = new javax.swing.GroupLayout(ProfilePanel);
         ProfilePanel.setLayout(ProfilePanelLayout);
         ProfilePanelLayout.setHorizontalGroup(
             ProfilePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(ProfilePanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(ProfilePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(ProfileDateJoined)
-                    .addComponent(deleteAccountButton))
-                .addContainerGap(13, Short.MAX_VALUE))
+                .addGroup(ProfilePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(changePasswordButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(ProfileDateJoined, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(deleteAccountButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(14, Short.MAX_VALUE))
             .addGroup(ProfilePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(ProfilePanelLayout.createSequentialGroup()
                     .addContainerGap()
@@ -400,7 +409,9 @@ public class MainWindow extends javax.swing.JFrame {
                 .addComponent(ProfileDateJoined)
                 .addGap(55, 55, 55)
                 .addComponent(deleteAccountButton)
-                .addGap(14, 14, 14))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(changePasswordButton)
+                .addContainerGap())
             .addGroup(ProfilePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(ProfilePanelLayout.createSequentialGroup()
                     .addContainerGap()
@@ -753,6 +764,10 @@ public class MainWindow extends javax.swing.JFrame {
         
     }//GEN-LAST:event_deleteAccountButtonActionPerformed
 
+    private void changePasswordButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changePasswordButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_changePasswordButtonActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -825,7 +840,9 @@ public class MainWindow extends javax.swing.JFrame {
     private javax.swing.JButton addReviewButton;
     private javax.swing.JPanel appScreen;
     private javax.swing.JButton archiveButton;
+    private javax.swing.JButton changePasswordButton;
     private javax.swing.JButton deleteAccountButton;
+    private javax.swing.JButton jButton1;
     private javax.swing.JButton logInButon;
     private javax.swing.JPanel logInScreen;
     private javax.swing.JPasswordField passwordField;
@@ -857,6 +874,7 @@ public class MainWindow extends javax.swing.JFrame {
         addReviewButton.addActionListener(listener);
         archiveButton.addActionListener(listener);
         deleteAccountButton.addActionListener(listener);
+        changePasswordButton.addActionListener(listener);
         
         GameResultsFilter.addActionListener(listener);
         UserResultsFilter.addActionListener(listener);
@@ -1005,6 +1023,7 @@ public class MainWindow extends javax.swing.JFrame {
 
     public void setDeleteAccountVisible(boolean visible) {
         deleteAccountButton.setVisible(visible);
+        changePasswordButton.setVisible(visible);
     }
 
     public void setGameActionsEnabled(boolean enabled) {
