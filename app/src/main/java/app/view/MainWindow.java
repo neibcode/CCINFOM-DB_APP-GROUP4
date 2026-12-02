@@ -95,6 +95,7 @@ public class MainWindow extends javax.swing.JFrame {
         GameGenreLabel = new javax.swing.JLabel();
         archiveButton = new javax.swing.JButton();
         addReviewButton = new javax.swing.JButton();
+        updateGameButton = new javax.swing.JButton();
         GameReviewsPanel = new javax.swing.JPanel();
         GameReviewsPane = new javax.swing.JScrollPane();
         GameReviewResult = new javax.swing.JPanel();
@@ -628,7 +629,7 @@ public class MainWindow extends javax.swing.JFrame {
         archiveButton.setActionCommand("archive");
         archiveButton.addActionListener(this::archiveButtonActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 11;
         GameDescPanel.add(archiveButton, gridBagConstraints);
 
@@ -639,6 +640,14 @@ public class MainWindow extends javax.swing.JFrame {
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 11;
         GameDescPanel.add(addReviewButton, gridBagConstraints);
+
+        updateGameButton.setText("Archive");
+        updateGameButton.setActionCommand("updateAGame");
+        updateGameButton.addActionListener(this::updateGameButtonActionPerformed);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 11;
+        GameDescPanel.add(updateGameButton, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -768,6 +777,10 @@ public class MainWindow extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_changePasswordButtonActionPerformed
 
+    private void updateGameButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateGameButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_updateGameButtonActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -857,6 +870,7 @@ public class MainWindow extends javax.swing.JFrame {
     private javax.swing.JLabel title;
     private javax.swing.JLabel titleLabel;
     private javax.swing.JPanel titlePanel;
+    private javax.swing.JButton updateGameButton;
     private javax.swing.JTextField usernameField;
     private javax.swing.JLabel usernameLabel;
     private javax.swing.JLabel welcomeLabel;
@@ -875,6 +889,7 @@ public class MainWindow extends javax.swing.JFrame {
         archiveButton.addActionListener(listener);
         deleteAccountButton.addActionListener(listener);
         changePasswordButton.addActionListener(listener);
+        updateGameButton.addActionListener(listener);
         
         GameResultsFilter.addActionListener(listener);
         UserResultsFilter.addActionListener(listener);

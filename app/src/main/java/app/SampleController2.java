@@ -280,7 +280,11 @@ public class SampleController2 {
 
                 case "addGame":
                     newGamePopup.setVisible(true);
+                    newGamePopup.changeActionCommand("submitGame");
                     break;
+                case "updateAGame":
+                    newGamePopup.setVisible(true);
+                    newGamePopup.changeActionCommand("updateGame");
 
                 case "cancelGame":
                     newGamePopup.resetInput();
@@ -319,7 +323,41 @@ public class SampleController2 {
                     }
                     break;
                 }
+                    
+                case "updateGame": {
+                    try {
+                        Game game = new Game(
+                            selectedGame.getGameId(),
+                            newGamePopup.getGameTitle(),
+                            newGamePopup.getDescription(),
+                            newGamePopup.getGenre(),
+                            newGamePopup.getPublisher(),
+                            LocalDate.parse(newGamePopup.getDate().trim()),
+                            selectedGame.isArchived()
+                        );
 
+                        if (gameController.updateGame(game)) {
+                            newGamePopup.setVisible(false);
+                            newGamePopup.resetInput();
+
+                            showGameResults();
+                            mainWindow.changePanelScreen("gameResults");
+                        } else {
+                            JOptionPane.showMessageDialog(
+                                mainWindow,
+                                "Could not update game. Check required fields."
+                            );
+                        }
+
+                    } catch (DateTimeParseException ex) {
+                        JOptionPane.showMessageDialog(
+                            mainWindow,
+                            "Enter the release date as YYYY-MM-DD."
+                        );
+                    }
+                    break;
+                }
+                
                 case "addReview":
                     if (currentUser != null &&
                         selectedGame != null &&
