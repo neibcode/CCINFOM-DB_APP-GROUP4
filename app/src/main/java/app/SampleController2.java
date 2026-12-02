@@ -279,19 +279,25 @@ public class SampleController2 {
                 }
 
                 case "addGame":
-                    newGamePopup.setVisible(true);
                     newGamePopup.changeActionCommand("submitGame");
+                    newGamePopup.resetInput();
+                    newGamePopup.setVisible(true);
                     break;
                 case "updateAGame":
-                    newGamePopup.setVisible(true);
+                    System.out.println("Update Clicked");
                     newGamePopup.changeActionCommand("updateGame");
+                    newGamePopup.resetInput();
+                    newGamePopup.setVisible(true);
+                    break;
 
                 case "cancelGame":
                     newGamePopup.resetInput();
                     newGamePopup.setVisible(false);
+                    System.out.println("Cancel Clicked");
                     break;
 
                 case "submitGame": {
+                    System.out.println("Submit Called");
                     try {
                         Game game = new Game(
                             newGamePopup.getGameTitle(),
@@ -325,6 +331,7 @@ public class SampleController2 {
                 }
                     
                 case "updateGame": {
+                    System.out.println("Update Called");
                     try {
                         Game game = new Game(
                             selectedGame.getGameId(),

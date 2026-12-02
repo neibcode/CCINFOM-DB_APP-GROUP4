@@ -641,7 +641,7 @@ public class MainWindow extends javax.swing.JFrame {
         gridBagConstraints.gridy = 11;
         GameDescPanel.add(addReviewButton, gridBagConstraints);
 
-        updateGameButton.setText("Archive");
+        updateGameButton.setText("Update");
         updateGameButton.setActionCommand("updateAGame");
         updateGameButton.addActionListener(this::updateGameButtonActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();

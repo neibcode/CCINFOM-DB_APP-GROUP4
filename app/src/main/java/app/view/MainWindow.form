@@ -999,7 +999,7 @@
                     </Component>
                     <Component class="javax.swing.JButton" name="updateGameButton">
                       <Properties>
-                        <Property name="text" type="java.lang.String" value="Archive"/>
+                        <Property name="text" type="java.lang.String" value="Update"/>
                         <Property name="actionCommand" type="java.lang.String" value="updateAGame"/>
                       </Properties>
                       <Events>
