@@ -19,7 +19,7 @@ public class DatePopUp extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -35,6 +35,12 @@ public class DatePopUp extends javax.swing.JDialog {
         CancelButton = new javax.swing.JButton();
         submitButton = new javax.swing.JButton();
         EndDateField = new javax.swing.JTextField();
+        EndDateLabel1 = new javax.swing.JLabel();
+        EndDateLabel2 = new javax.swing.JLabel();
+        EndDateLabel3 = new javax.swing.JLabel();
+        genreComboBox = new javax.swing.JComboBox<>();
+        publisherComboBox = new javax.swing.JComboBox<>();
+        topNComboBox = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -54,39 +60,79 @@ public class DatePopUp extends javax.swing.JDialog {
 
         EndDateField.addActionListener(this::EndDateFieldActionPerformed);
 
+        EndDateLabel1.setText("# of Top Games");
+
+        EndDateLabel2.setText("Genre");
+
+        EndDateLabel3.setText("Publisher");
+
+        genreComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        publisherComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        topNComboBox.setEditable(true);
+        topNComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "5", "10", "15", "20", "50" }));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(StartDateLabel)
-                    .addComponent(EndDateLabel))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(StartDateField)
-                    .addComponent(EndDateField))
-                .addGap(22, 22, 22))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(73, Short.MAX_VALUE)
+                .addContainerGap(42, Short.MAX_VALUE)
                 .addComponent(CancelButton, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(41, 41, 41)
                 .addComponent(submitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(72, 72, 72))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(53, 53, 53)
+                .addComponent(StartDateLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(EndDateLabel)
+                .addGap(60, 60, 60))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(23, 23, 23)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(StartDateField, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(EndDateField, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(22, 22, 22))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(EndDateLabel3)
+                            .addComponent(EndDateLabel1)
+                            .addComponent(EndDateLabel2))
+                        .addGap(36, 36, 36)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(genreComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(publisherComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(topNComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(35, 35, 35))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(34, 34, 34)
+                .addGap(24, 24, 24)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(StartDateLabel)
-                    .addComponent(StartDateField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(34, 34, 34)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(EndDateField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(EndDateLabel))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(StartDateField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(EndDateField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(EndDateLabel2)
+                    .addComponent(genreComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(EndDateLabel3)
+                    .addComponent(publisherComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(EndDateLabel1)
+                    .addComponent(topNComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 23, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(submitButton)
                     .addComponent(CancelButton))
@@ -149,15 +195,52 @@ public class DatePopUp extends javax.swing.JDialog {
         });
     }
     
-    public void resetInput(){
-        this.StartDateField.setText("");
-        this.EndDateField.setText("");
+    public void setFilterOptions(java.util.ArrayList<String> genres, java.util.ArrayList<String> publishers) {
+        genreComboBox.removeAllItems();
+        genreComboBox.addItem("All Genres");
+
+        for (String genre : genres) {
+            genreComboBox.addItem(genre);
+        }
+
+        publisherComboBox.removeAllItems();
+        publisherComboBox.addItem("All Publishers");
+
+        for (String publisher : publishers) {
+            publisherComboBox.addItem(publisher);
+        }
     }
     
+    public void resetInput() {
+        StartDateField.setText("");
+        EndDateField.setText("");
+
+        genreComboBox.setSelectedIndex(0);
+        publisherComboBox.setSelectedIndex(0);
+        topNComboBox.setSelectedItem("10");
+    }
     public void addActionListener(java.awt.event.ActionListener listener){
         this.submitButton.addActionListener(listener);
         this.CancelButton.addActionListener(listener);
         
+    }
+    
+    public String getGenre() {
+        String genre = genreComboBox.getSelectedItem().toString();
+
+        return genre.equals("All Genres") ? "" : genre;
+    }
+
+    public String getPublisher() {
+        String publisher = publisherComboBox.getSelectedItem().toString();
+
+        return publisher.equals("All Publishers") ? "" : publisher;
+    }
+
+    public int getTopN() {
+        return Integer.parseInt(
+            topNComboBox.getSelectedItem().toString().trim()
+        );
     }
     
     public String getStartDate(){
@@ -172,8 +255,14 @@ public class DatePopUp extends javax.swing.JDialog {
     private javax.swing.JButton CancelButton;
     private javax.swing.JTextField EndDateField;
     private javax.swing.JLabel EndDateLabel;
+    private javax.swing.JLabel EndDateLabel1;
+    private javax.swing.JLabel EndDateLabel2;
+    private javax.swing.JLabel EndDateLabel3;
     private javax.swing.JTextField StartDateField;
     private javax.swing.JLabel StartDateLabel;
+    private javax.swing.JComboBox<String> genreComboBox;
+    private javax.swing.JComboBox<String> publisherComboBox;
     private javax.swing.JButton submitButton;
+    private javax.swing.JComboBox<String> topNComboBox;
     // End of variables declaration//GEN-END:variables
 }

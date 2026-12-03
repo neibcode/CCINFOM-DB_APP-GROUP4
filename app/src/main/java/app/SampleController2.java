@@ -133,11 +133,17 @@ public class SampleController2 {
                     showProfileReviewResults();
                     break;
 
-                case "records":
+                case "records": {
+                    newDatePopUp.setFilterOptions(
+                        gameController.getUniqueGenres(),
+                        gameController.getUniquePublishers()
+                    );
+
                     newDatePopUp.resetInput();
                     newDatePopUp.setVisible(true);
                     break;
-
+                }
+                
                 case "submitDate": {
                     try {
                         LocalDate start = LocalDate.parse(
@@ -154,9 +160,22 @@ public class SampleController2 {
                             break;
                         }
 
+                        int topN = newDatePopUp.getTopN();
+
+                        if (topN <= 0) {
+                            JOptionPane.showMessageDialog(
+                                mainWindow,
+                                "Top N must be greater than zero."
+                            );
+                            break;
+                        }
+
+                        String genre = newDatePopUp.getGenre();
+                        String publisher = newDatePopUp.getPublisher();
+
                         ArrayList<ReportDB.TopGameDetails> reportGames =
                             reportController.getTopGamesReport(
-                                start, end, 10, "", ""
+                                start, end, topN, genre, publisher
                             );
 
                         mainWindow.clearRecordResults();
@@ -193,6 +212,11 @@ public class SampleController2 {
                     } catch (DateTimeParseException ex) {
                         JOptionPane.showMessageDialog(
                             mainWindow, "Enter dates as YYYY-MM-DD.");
+                    } catch (NumberFormatException ex) {
+                        JOptionPane.showMessageDialog(
+                            mainWindow,
+                            "Top N must be a valid whole number."
+                        );
                     }
                     break;
                 }
